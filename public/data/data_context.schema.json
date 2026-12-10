@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:michael-ventura:schemas:professional-context:1.1.8",
+  "title": "Michael Ventura Professional Context",
+  "description": "Schema contract for the canonical multilingual CV and professional profile data store.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "document",
+    "settings",
+    "person",
+    "profiles",
+    "experiences",
+    "projects",
+    "source_register",
+    "claims",
+    "employment_relationships",
+    "competencies",
+    "generation_rules"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1.8"
+    },
+    "document": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "purpose",
+        "data_policy",
+        "last_updated",
+        "versioning"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date"
+        },
+        "data_policy": {
+          "type": "object"
+        },
+        "versioning": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "settings": {
+      "type": "object",
+      "required": [
+        "supported_languages",
+        "default_language",
+        "generation"
+      ],
+      "properties": {
+        "default_language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ]
+        },
+        "supported_languages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "en",
+              "es",
+              "fr",
+              "pt"
+            ]
+          }
+        },
+        "generation": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "person": {
+      "type": "object",
+      "required": [
+        "full_name",
+        "languages"
+      ],
+      "properties": {
+        "full_name": {
+          "type": "string"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "proficiency": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "self_reported_proficiency": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "proficiency_basis": {
+                "type": "string"
+              },
+              "standardized_level": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "profiles": {
+      "$ref": "#/$defs/entityArray"
+    },
+    "experiences": {
+      "$ref": "#/$defs/entityArray"
+    },
+    "projects": {
+      "$ref": "#/$defs/entityArray"
+    },
+    "education": {
+      "$ref": "#/$defs/entityArray"
+    },
+    "courses_and_certificates": {
+      "$ref": "#/$defs/entityArray"
+    },
+    "tools": {
+      "$ref": "#/$defs/entityArray"
+    },
+    "source_register": {
+      "$ref": "#/$defs/entityArray"
+    },
+    "claims": {
+      "$ref": "#/$defs/entityArray"
+    },
+    "employment_relationships": {
+      "$ref": "#/$defs/entityArray"
+    },
+    "competencies": {
+      "$ref": "#/$defs/entityArray"
+    },
+    "achievements": {
+      "$ref": "#/$defs/entityArray"
+    },
+    "source_conflicts": {
+      "$ref": "#/$defs/entityArray"
+    },
+    "verification_backlog": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "generation_rules": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "entityArray": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "Project": {
+      "type": "object",
+      "properties": {
+        "project_type": {
+          "type": "string",
+          "enum": [
+            "personal",
+            "empresarial"
+          ]
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "enum": [
+            "planned",
+            "in_progress",
+            "completed",
+            "paused",
+            "not_confirmed"
+          ]
+        },
+        "evidence_level": {
+          "type": "string",
+          "enum": [
+            "documented",
+            "conversation_context",
+            "unverified"
+          ]
+        },
+        "publication_status": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "pending_review",
+            "rejected"
+          ]
+        },
+        "profile_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "repository": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "verified": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "url",
+            "verified"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

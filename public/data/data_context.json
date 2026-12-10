@@ -1,0 +1,5303 @@
+{
+  "schema_version": "1.1.8",
+  "document": {
+    "id": "michael-ventura-professional-context",
+    "name": "Michael Ventura - Professional Context",
+    "purpose": "Canonical, evidence-aware professional data source for multilingual CV generation and downstream system integration.",
+    "created_at": "2026-12-10",
+    "data_policy": {
+      "source_of_truth": "This file separates CV-documented facts from conversation-derived context and inferred positioning.",
+      "confidence_levels": [
+        "documented",
+        "conversation_context",
+        "inferred",
+        "needs_verification"
+      ],
+      "do_not_infer": [
+        "Do not invent employment dates, job titles, seniority, certifications, language proficiency levels, or quantified achievements.",
+        "Do not present a technology mentioned in a project discussion as proven professional experience unless it is also supported by an employment/project record.",
+        "Do not convert a derived specialization into a historical job title.",
+        "Do not invent achievements, awards, impact metrics, or evidence; populate the achievements array only from user-confirmed or verifiable information."
+      ],
+      "translation_policy": "Translate authored descriptions manually. Keep identifiers, technology names, employer names, dates, URLs, and canonical tags language-independent.",
+      "system_rules": [
+        "Treat IDs as immutable primary keys; never use display names as foreign keys.",
+        "Do not count concurrent roles under the same employment_id as separate employment periods.",
+        "Only publish claims with status approved_for_publication; claims needing verification must be excluded from generated CVs by default.",
+        "Use source_register IDs and claims to trace important assertions to evidence.",
+        "Store dates as ISO 8601 strings; date-only career periods use YYYY-MM.",
+        "Store language-independent identifiers and canonical tags; translations are presentation fields.",
+        "Do not expose private contact fields in public outputs unless the generation request explicitly selects them.",
+        "Unknown values must be null or absent, never guessed or represented by fabricated defaults."
+      ]
+    },
+    "last_updated": "2026-12-10",
+    "versioning": {
+      "data_version": "1.1.4",
+      "change_log": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-10",
+          "changes": [
+            "Added normalized employment relationships and stable employment IDs.",
+            "Added claims and evidence traceability model.",
+            "Added system generation policy and competency registry scaffold.",
+            "Recorded user confirmations for SIG GROUP title, 2020 concurrent engagements, and language self-reporting.",
+            "Recorded user-reported four years of AI experience without assuming that all four years belong to the UASD contract."
+          ]
+        },
+        {
+          "version": "1.1.2",
+          "date": "2026-12-10",
+          "changes": [
+            "Curated explicit experience_ids for all 15 profiles using existing documented work-history records.",
+            "Linked software, backend, and full-stack profiles to the relevant existing SIG GROUP, ORIONTEK, and LIDAX roles.",
+            "Linked AI/data-science profiles to the existing UASD contract while preserving its conversation_context evidence status so it remains excluded from publication pending validation.",
+            "Documented grouping of concurrent SIG GROUP roles under one employment period while preserving profile-relevant formal titles."
+          ]
+        },
+        {
+          "version": "1.1.3",
+          "date": "2026-12-10",
+          "changes": [
+            "Expanded profile-specific experience reuse using only existing employment records and documented responsibility overlap.",
+            "Solutions Architect now includes the complete recorded work history, with contextual UASD work still excluded from public output by evidence rules.",
+            "Data Engineer now includes all existing data-related roles, including data quality, data integration, and AI/data analysis exposure.",
+            "Software Engineer, Backend Engineer, and Full Stack Engineer now reuse the documented SIG GROUP, ORIONTEK, and LIDAX software roles.",
+            "Marked Software Engineer established because its three linked employment records have CV-documented titles and chronology; backend/full-stack remain derived specializations based on documented roles.",
+            "No original job title, employer, date, responsibility, source, or evidence confidence was changed.",
+            "Added documented data/analytics roles as supporting experience for Data Scientist and AI/ML Engineer profiles, while retaining the UASD contract as conversation-context evidence and preserving profile publication gates."
+          ]
+        },
+        {
+          "version": "1.1.4",
+          "date": "2026-12-10",
+          "changes": [
+            "Added one GitHub README-documented academic OULAD project covering ETL, PostgreSQL, feature engineering, regression, binary classification, and reporting.",
+            "Associated the project with Data Engineer, Data Scientist, and AI/ML Engineer profiles based on the documented project scope.",
+            "Added GitHub source provenance and a verification backlog item for implementation and metric validation.",
+            "No employment facts, role titles, dates, profile publication statuses, or unverified performance metrics were changed."
+          ]
+        }
+      ],
+      "compatibility": {
+        "minimum_reader_version": "1.1.0",
+        "breaking_change": false
+      },
+      "change_summary": "Added one source-traceable OULAD academic project and profile associations; retained all existing employment facts and publication gates."
+    }
+  },
+  "settings": {
+    "default_language": "en",
+    "supported_languages": [
+      "en",
+      "es",
+      "fr",
+      "pt"
+    ],
+    "profile_route_pattern": "/cv/{language}/{profile_id}",
+    "profile_and_language_are_independent": true,
+    "content_model": "normalized_entities_with_profile_selection",
+    "translation_status": {
+      "en": "source_language",
+      "es": "translation_required",
+      "fr": "translated_draft_pending_review",
+      "pt": "translated_draft_pending_review"
+    },
+    "default_publication_policy": "approved_claims_only",
+    "unknown_value_policy": "null_or_omitted",
+    "date_format": "YYYY-MM",
+    "id_policy": "immutable_lowercase_kebab_case",
+    "deduplicate_experience_by": "employment_id",
+    "private_fields": [
+      "person.contact.email",
+      "person.contact.phone"
+    ],
+    "generation": {
+      "include_unverified_claims": false,
+      "include_inferred_specializations_only_when_profile_requests_them": true,
+      "require_translation_for_requested_language": true,
+      "fallback_language": "en",
+      "include_achievements_only_when_status_is_approved": true
+    }
+  },
+  "person": {
+    "full_name": "Michael Ventura",
+    "headline": {
+      "en": "Solutions Architect | Data Engineer | Software Engineer",
+      "es": "Arquitecto de Soluciones | Ingeniero de Datos | Ingeniero de Software",
+      "fr": "Architecte de solutions | Ingénieur données | Ingénieur logiciel",
+      "pt": "Arquiteto de Soluções | Engenheiro de Dados | Engenheiro de Software"
+    },
+    "location": {
+      "city": "Santo Domingo",
+      "country": "Dominican Republic",
+      "country_code": "DO",
+      "city_localized": {
+        "fr": "Saint-Domingue",
+        "pt": "Santo Domingo",
+        "es": "Santo Domingo"
+      },
+      "country_localized": {
+        "fr": "République dominicaine",
+        "pt": "República Dominicana",
+        "es": "República Dominicana"
+      }
+    },
+    "nationality": "Dominican",
+    "contact": {
+      "email": "michaelrafaelventura01@gmail.com",
+      "phone": "+18299677530",
+      "repository_url": "https://github.com/michaelventura01?tab=repositories",
+      "instagram_url": "https://www.instagram.com/mrventura1/?hl=en",
+      "github_profile_url": "https://github.com/michaelventura01?tab=repositories",
+      "linkedin_url": "https://www.linkedin.com/in/michael-ventura-843550108/"
+    },
+    "languages": [
+      {
+        "id": "english",
+        "name": "English",
+        "proficiency": null,
+        "evidence": "User self-report on 2026-12-10. El usuario se describe como bilingüe; nivel MCER/certificación pendiente.",
+        "confidence": "conversation_context",
+        "self_reported_proficiency": "Bilingual",
+        "proficiency_basis": "self_reported",
+        "standardized_level": null,
+        "certification_ids": [],
+        "name_localized": {
+          "fr": "Anglais",
+          "pt": "Inglês",
+          "es": "Inglés"
+        }
+      },
+      {
+        "id": "spanish",
+        "name": "Spanish",
+        "proficiency": null,
+        "evidence": "User self-report on 2026-12-10. El usuario se describe como hablante nativo.",
+        "confidence": "conversation_context",
+        "self_reported_proficiency": "Native",
+        "proficiency_basis": "self_reported",
+        "standardized_level": null,
+        "certification_ids": [],
+        "name_localized": {
+          "fr": "Espagnol",
+          "pt": "Espanhol",
+          "es": "Español"
+        }
+      },
+      {
+        "id": "french",
+        "name": "French",
+        "proficiency": null,
+        "evidence": "User self-report on 2026-12-10. El usuario se describe como fluido; nivel MCER/certificación pendiente.",
+        "confidence": "conversation_context",
+        "self_reported_proficiency": "Fluent",
+        "proficiency_basis": "self_reported",
+        "standardized_level": null,
+        "certification_ids": [],
+        "name_localized": {
+          "fr": "Français",
+          "pt": "Francês",
+          "es": "Francés"
+        }
+      },
+      {
+        "id": "portuguese",
+        "name": "Portuguese",
+        "proficiency": null,
+        "evidence": "User self-report on 2026-12-10. El usuario se describe como fluido; nivel MCER/certificación pendiente.",
+        "confidence": "conversation_context",
+        "self_reported_proficiency": "Fluent",
+        "proficiency_basis": "self_reported",
+        "standardized_level": null,
+        "certification_ids": [],
+        "name_localized": {
+          "fr": "Portugais",
+          "pt": "Português",
+          "es": "Portugués"
+        }
+      }
+    ],
+    "professional_summary": {
+      "en": "Information Technology professional with experience spanning solution architecture, data engineering, data warehousing, software development, data quality, systems integration, and business intelligence. Has designed and supported data and application solutions involving relational and NoSQL databases, ETL/ELT tools, APIs, cloud platforms, reporting, and distributed data processing.",
+      "es": "Profesional de Tecnologías de la Información con experiencia en arquitectura de soluciones, ingeniería de datos, almacenes de datos, desarrollo de software, calidad de datos, integración de sistemas e inteligencia de negocios. Ha diseñado y mantenido soluciones de datos y aplicaciones que utilizan bases de datos relacionales y NoSQL, herramientas ETL/ELT, APIs, plataformas cloud, reporting y procesamiento distribuido.",
+      "fr": "Professionnel des technologies de l’information, avec une expérience couvrant l’architecture de solutions, l’ingénierie des données, les entrepôts de données, le développement logiciel, la qualité des données, l’intégration de systèmes et l’informatique décisionnelle. A conçu et assuré le support de solutions applicatives et de données faisant appel à des bases relationnelles et NoSQL, à des outils ETL/ELT, à des API, à des plateformes cloud, au reporting et au traitement distribué.",
+      "pt": "Profissional de Tecnologia da Informação com experiência em arquitetura de soluções, engenharia de dados, data warehousing, desenvolvimento de software, qualidade de dados, integração de sistemas e inteligência de negócios. Projetou e deu suporte a soluções de dados e aplicações que utilizam bancos de dados relacionais e NoSQL, ferramentas ETL/ELT, APIs, plataformas em nuvem, relatórios e processamento distribuído."
+    },
+    "experience_claims_from_cv": [
+      {
+        "claim": "10 years of experience as an Information Technology professional",
+        "source": "DATA ENGINEER- MICHAEL VENTURA(6).pdf",
+        "confidence": "documented",
+        "note": "Claim copied from the CV; recalculate/update before publishing a new dated CV."
+      },
+      {
+        "claim": "6 years of experience as a Data Engineer",
+        "source": "DATA ENGINEER- MICHAEL VENTURA(6).pdf",
+        "confidence": "documented",
+        "note": "Claim copied from the CV; verify against the complete chronology before reuse."
+      },
+      {
+        "claim": "2 years of experience as an Artificial Intelligence Model Analyst",
+        "source": "DATA ENGINEER- MICHAEL VENTURA(6).pdf",
+        "confidence": "documented",
+        "note": "The CV claims 2 years, but the user confirmed a contract with Universidad Autónoma de Santo Domingo from 2020-05 to 2020-11 (7 calendar months). The discrepancy must be resolved before reusing the 2-year claim."
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "id": "solution-architect",
+      "label": {
+        "en": "Solutions Architect",
+        "es": "Arquitecto de Soluciones",
+        "fr": "Architecte de solutions",
+        "pt": "Arquiteto de Soluções"
+      },
+      "classification": "primary",
+      "evidence_level": "documented",
+      "summary": {
+        "en": "Designs integrated business and technology solutions across applications, APIs, data platforms, databases, analytics, and infrastructure.",
+        "es": "Diseña soluciones empresariales y tecnológicas integradas entre aplicaciones, APIs, plataformas de datos, bases de datos, analítica e infraestructura.",
+        "fr": "Conçoit des solutions métier et technologiques intégrées couvrant les applications, les API, les plateformes de données, les bases de données, l’analytique et l’infrastructure.",
+        "pt": "Projeta soluções empresariais e tecnológicas integradas que abrangem aplicações, APIs, plataformas de dados, bancos de dados, análise e infraestrutura."
+      },
+      "focus_tags": [
+        "solution-architecture",
+        "system-integration",
+        "api-architecture",
+        "enterprise-architecture",
+        "data-architecture",
+        "business-intelligence",
+        "database-optimization",
+        "cloud"
+      ],
+      "tool_ids": [
+        "python",
+        "sql",
+        "t-sql",
+        "pl-sql",
+        "r",
+        "scala",
+        "javascript",
+        "csharp",
+        "java",
+        "php",
+        "sql-server",
+        "oracle",
+        "postgresql",
+        "mysql",
+        "mongodb",
+        "cassandra",
+        "neo4j",
+        "ssis",
+        "ssas",
+        "ssrs",
+        "pentaho",
+        "power-bi",
+        "tableau",
+        "microstrategy",
+        "cognos",
+        "data-studio",
+        "azure",
+        "gcp",
+        "ibm-cloud",
+        "aws",
+        "openshift",
+        "databricks",
+        "azure-data-factory",
+        "bigquery",
+        "firebase",
+        "firestore",
+        "iam",
+        "s3",
+        "aws-lambda",
+        "redshift",
+        "airflow",
+        "kafka",
+        "docker",
+        "kubernetes",
+        "linux",
+        "windows-server",
+        "grafana",
+        "splunk",
+        "postman",
+        "scrum",
+        "tdd",
+        "testing",
+        "nestjs",
+        "aspnet-web-api",
+        "angular",
+        "react",
+        "vue",
+        "ionic",
+        "nodejs",
+        "express",
+        "entity-framework",
+        "dotnet-core",
+        "xaml",
+        "spring-boot",
+        "swing",
+        "javafx",
+        "android",
+        "laravel",
+        "django",
+        "flask"
+      ],
+      "experience_ids": [
+        "sig-solution-architect",
+        "sig-data-engineer",
+        "sig-data-specialist",
+        "sig-senior-solution-developer",
+        "oriontek-senior-full-stack-developer",
+        "lidax-full-stack-developer",
+        "fl-betances-data-quality-analyst",
+        "uasd-ai-model-analyst-contract"
+      ],
+      "project_ids": [
+        "fabric-data-platform",
+        "call-qa-platform",
+        "ga4-marketing-operations",
+        "gbp-data-ingestion",
+        "paycor-hr-ingestion",
+        "toast-restaurant-operations",
+        "molo-marina-operations"
+      ],
+      "status": "established",
+      "education_ids": [
+        "uasd-computer-science",
+        "alberta-software-architecture",
+        "colorado-data-warehousing",
+        "uc-san-diego-big-data",
+        "uasd-ms-data-science-ai"
+      ],
+      "course_ids": [
+        "ibm-data-architecture",
+        "ibm-data-warehouse-engineer",
+        "devops-essential",
+        "server-management",
+        "scrum-foundation"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "data-engineer",
+      "label": {
+        "en": "Data Engineer",
+        "es": "Ingeniero de Datos",
+        "fr": "Ingénieur données",
+        "pt": "Engenheiro de Dados"
+      },
+      "classification": "primary",
+      "evidence_level": "documented",
+      "summary": {
+        "en": "Builds data integration, ETL/ELT, data warehouse, transformation, and analytical data solutions across relational databases and distributed processing platforms.",
+        "es": "Desarrolla soluciones de integración, ETL/ELT, data warehouse, transformación y analítica sobre bases de datos relacionales y plataformas de procesamiento distribuido.",
+        "fr": "Développe des solutions d’intégration de données, ETL/ELT, d’entrepôt de données, de transformation et d’analyse, sur des bases relationnelles et des plateformes de traitement distribué.",
+        "pt": "Desenvolve soluções de integração de dados, ETL/ELT, data warehouse, transformação e análise, utilizando bancos de dados relacionais e plataformas de processamento distribuído."
+      },
+      "focus_tags": [
+        "data-engineering",
+        "etl",
+        "elt",
+        "data-warehouse",
+        "data-pipelines",
+        "data-modeling",
+        "data-integration",
+        "data-quality",
+        "big-data"
+      ],
+      "tool_ids": [
+        "python",
+        "sql",
+        "t-sql",
+        "pl-sql",
+        "r",
+        "scala",
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "scrapy",
+        "spark",
+        "pyspark",
+        "sql-server",
+        "oracle",
+        "postgresql",
+        "mysql",
+        "mongodb",
+        "cassandra",
+        "neo4j",
+        "ssis",
+        "ssas",
+        "ssrs",
+        "pentaho",
+        "azure",
+        "azure-data-factory",
+        "databricks",
+        "microsoft-fabric",
+        "gcp",
+        "bigquery",
+        "firebase",
+        "firestore",
+        "ibm-cloud",
+        "aws",
+        "iam",
+        "s3",
+        "aws-lambda",
+        "redshift",
+        "airflow",
+        "kafka",
+        "power-bi",
+        "tableau",
+        "microstrategy",
+        "cognos",
+        "data-studio",
+        "openshift",
+        "docker",
+        "kubernetes",
+        "linux",
+        "windows-server",
+        "grafana",
+        "splunk",
+        "postman"
+      ],
+      "experience_ids": [
+        "sig-data-engineer",
+        "sig-data-specialist",
+        "sig-solution-architect",
+        "fl-betances-data-quality-analyst",
+        "lidax-full-stack-developer",
+        "uasd-ai-model-analyst-contract"
+      ],
+      "project_ids": [
+        "fabric-data-platform",
+        "call-qa-platform",
+        "pipedrive-deals-dwh",
+        "ga4-marketing-operations",
+        "gbp-data-ingestion",
+        "paycor-hr-ingestion",
+        "toast-restaurant-operations",
+        "molo-marina-operations",
+        "oulad-data-science-etl"
+      ],
+      "status": "established",
+      "education_ids": [
+        "uasd-ms-data-science-ai",
+        "uasd-computer-science",
+        "uc-san-diego-big-data",
+        "colorado-data-warehousing"
+      ],
+      "course_ids": [
+        "ibm-data-architecture",
+        "ibm-data-science-specialization",
+        "ibm-data-warehouse-engineer",
+        "ibm-data-engineer",
+        "google-data-analytics"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "software-engineer",
+      "label": {
+        "en": "Software Engineer",
+        "es": "Ingeniero de Software",
+        "fr": "Ingénieur logiciel",
+        "pt": "Engenheiro de Software"
+      },
+      "classification": "primary",
+      "evidence_level": "documented",
+      "summary": {
+        "en": "Develops and integrates software components, APIs, backend services, web applications, and business systems.",
+        "es": "Desarrolla e integra componentes de software, APIs, servicios backend, aplicaciones web y sistemas empresariales.",
+        "fr": "Développe et intègre des composants logiciels, des API, des services backend, des applications web et des systèmes d’entreprise.",
+        "pt": "Desenvolve e integra componentes de software, APIs, serviços de backend, aplicações web e sistemas corporativos."
+      },
+      "focus_tags": [
+        "software-engineering",
+        "backend",
+        "frontend",
+        "full-stack",
+        "api-development",
+        "microservices",
+        "system-integration"
+      ],
+      "tool_ids": [
+        "javascript",
+        "python",
+        "csharp",
+        "java",
+        "php",
+        "sql",
+        "t-sql",
+        "pl-sql",
+        "jquery",
+        "angular",
+        "vue",
+        "react",
+        "ionic",
+        "nodejs",
+        "express",
+        "nestjs",
+        "jest",
+        "django",
+        "flask",
+        "aspnet-web-api",
+        "entity-framework",
+        "dotnet-core",
+        "xaml",
+        "spring-boot",
+        "swing",
+        "javafx",
+        "android",
+        "laravel",
+        "ml-net",
+        "sql-server",
+        "oracle",
+        "postgresql",
+        "mysql",
+        "mongodb",
+        "cassandra",
+        "neo4j",
+        "aws",
+        "azure",
+        "gcp",
+        "ibm-cloud",
+        "openshift",
+        "docker",
+        "kubernetes",
+        "linux",
+        "windows-server",
+        "grafana",
+        "splunk",
+        "postman",
+        "testing",
+        "tdd",
+        "scrum"
+      ],
+      "experience_ids": [
+        "sig-senior-solution-developer",
+        "oriontek-senior-full-stack-developer",
+        "lidax-full-stack-developer"
+      ],
+      "project_ids": [
+        "fabric-data-platform",
+        "call-qa-platform",
+        "gbp-data-ingestion"
+      ],
+      "status": "established",
+      "education_ids": [
+        "uasd-computer-science",
+        "alberta-software-architecture"
+      ],
+      "course_ids": [
+        "devops-essential",
+        "server-management",
+        "scrum-foundation"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "data-architect",
+      "label": {
+        "en": "Data Architect",
+        "es": "Arquitecto de Datos",
+        "fr": "Architecte de données",
+        "pt": "Arquiteto de Dados"
+      },
+      "classification": "specialization",
+      "evidence_level": "inferred_from_documented_work",
+      "summary": {
+        "en": "Designs data platforms, data warehouse structures, integration patterns, data models, and data flows.",
+        "es": "Diseña plataformas de datos, estructuras de data warehouse, patrones de integración, modelos y flujos de datos.",
+        "fr": "Conçoit des plateformes de données, des architectures d’entrepôts de données, des modèles d’intégration, des modèles de données et des flux de données.",
+        "pt": "Projeta plataformas de dados, estruturas de data warehouse, padrões de integração, modelos de dados e fluxos de dados."
+      },
+      "focus_tags": [
+        "data-architecture",
+        "data-modeling",
+        "data-warehouse",
+        "data-integration",
+        "data-platform"
+      ],
+      "tool_ids": [
+        "sql",
+        "t-sql",
+        "pl-sql",
+        "sql-server",
+        "oracle",
+        "postgresql",
+        "mysql",
+        "ssis",
+        "ssas",
+        "pentaho",
+        "spark",
+        "pyspark",
+        "microsoft-fabric",
+        "databricks",
+        "delta-lake",
+        "azure",
+        "azure-data-factory",
+        "gcp",
+        "bigquery",
+        "aws",
+        "redshift",
+        "airflow",
+        "kafka",
+        "power-bi"
+      ],
+      "experience_ids": [
+        "sig-solution-architect",
+        "sig-data-engineer",
+        "sig-data-specialist"
+      ],
+      "project_ids": [
+        "fabric-data-platform",
+        "call-qa-platform",
+        "pipedrive-deals-dwh",
+        "paycor-hr-ingestion",
+        "toast-restaurant-operations",
+        "molo-marina-operations"
+      ],
+      "status": "derived_specialization",
+      "education_ids": [
+        "uasd-ms-data-science-ai",
+        "uasd-computer-science",
+        "uc-san-diego-big-data",
+        "colorado-data-warehousing",
+        "alberta-software-architecture"
+      ],
+      "course_ids": [
+        "ibm-data-architecture",
+        "ibm-data-warehouse-engineer",
+        "ibm-data-engineer"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "data-warehouse-engineer",
+      "label": {
+        "en": "Data Warehouse Engineer",
+        "es": "Ingeniero de Data Warehouse",
+        "fr": "Ingénieur Data Warehouse",
+        "pt": "Engenheiro de Data Warehouse"
+      },
+      "classification": "specialization",
+      "evidence_level": "documented",
+      "summary": {
+        "en": "Builds and maintains data warehouse pipelines, dimensional models, facts, dimensions, and analytical data structures.",
+        "es": "Construye y mantiene pipelines de data warehouse, modelos dimensionales, tablas de hechos, dimensiones y estructuras analíticas.",
+        "fr": "Conçoit et maintient des pipelines d’entrepôt de données, des modèles dimensionnels, des tables de faits et de dimensions ainsi que des structures de données analytiques.",
+        "pt": "Desenvolve e mantém pipelines de data warehouse, modelos dimensionais, tabelas fato e dimensão e estruturas de dados analíticas."
+      },
+      "focus_tags": [
+        "data-warehouse",
+        "dimensional-modeling",
+        "etl",
+        "data-modeling",
+        "sql"
+      ],
+      "tool_ids": [
+        "sql",
+        "t-sql",
+        "pl-sql",
+        "sql-server",
+        "oracle",
+        "postgresql",
+        "mysql",
+        "ssis",
+        "ssas",
+        "pentaho",
+        "spark",
+        "pyspark",
+        "microsoft-fabric",
+        "databricks",
+        "delta-lake",
+        "power-bi",
+        "ssrs",
+        "bigquery",
+        "redshift"
+      ],
+      "experience_ids": [
+        "sig-data-engineer",
+        "sig-data-specialist",
+        "sig-solution-architect"
+      ],
+      "project_ids": [
+        "fabric-data-platform",
+        "call-qa-platform",
+        "pipedrive-deals-dwh",
+        "paycor-hr-ingestion",
+        "toast-restaurant-operations",
+        "molo-marina-operations"
+      ],
+      "status": "derived_specialization",
+      "education_ids": [
+        "uasd-computer-science",
+        "uc-san-diego-big-data",
+        "colorado-data-warehousing"
+      ],
+      "course_ids": [
+        "ibm-data-architecture",
+        "ibm-data-warehouse-engineer",
+        "ibm-data-engineer",
+        "google-data-analytics"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "bi-analytics-engineer",
+      "label": {
+        "en": "BI / Analytics Engineer",
+        "es": "Ingeniero BI / Analítica",
+        "fr": "Ingénieur BI / analytique",
+        "pt": "Engenheiro de BI / Analytics"
+      },
+      "classification": "specialization",
+      "evidence_level": "documented",
+      "summary": {
+        "en": "Creates analytical models, reporting solutions, dashboards, and business intelligence data products.",
+        "es": "Crea modelos analíticos, soluciones de reporting, dashboards y productos de inteligencia de negocios.",
+        "fr": "Crée des modèles analytiques, des solutions de reporting, des tableaux de bord et des produits de données dédiés à l’informatique décisionnelle.",
+        "pt": "Cria modelos analíticos, soluções de relatórios, painéis e produtos de dados voltados à inteligência de negócios."
+      },
+      "focus_tags": [
+        "business-intelligence",
+        "analytics-engineering",
+        "power-bi",
+        "dax",
+        "reporting",
+        "semantic-models"
+      ],
+      "tool_ids": [
+        "sql",
+        "t-sql",
+        "sql-server",
+        "power-bi",
+        "dax",
+        "ssrs",
+        "ssas",
+        "tableau",
+        "microstrategy",
+        "cognos",
+        "data-studio",
+        "python",
+        "pandas",
+        "matplotlib"
+      ],
+      "experience_ids": [
+        "sig-solution-architect",
+        "sig-data-engineer",
+        "sig-data-specialist",
+        "fl-betances-data-quality-analyst"
+      ],
+      "project_ids": [
+        "call-qa-platform",
+        "ga4-marketing-operations"
+      ],
+      "status": "derived_specialization",
+      "education_ids": [
+        "uasd-computer-science",
+        "uc-san-diego-big-data",
+        "colorado-data-warehousing"
+      ],
+      "course_ids": [
+        "google-data-analytics",
+        "ibm-data-science-specialization",
+        "ibm-data-warehouse-engineer"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "backend-engineer",
+      "label": {
+        "en": "Backend Engineer",
+        "es": "Ingeniero Backend",
+        "fr": "Ingénieur Backend",
+        "pt": "Engenheiro Backend"
+      },
+      "classification": "specialization",
+      "evidence_level": "inferred_from_documented_work",
+      "summary": {
+        "en": "Builds backend services, APIs, integrations, and server-side application components.",
+        "es": "Desarrolla servicios backend, APIs, integraciones y componentes de aplicaciones del lado del servidor.",
+        "fr": "Développe des services backend, des API, des intégrations et des composants applicatifs côté serveur.",
+        "pt": "Desenvolve serviços de backend, APIs, integrações e componentes de aplicações no lado do servidor."
+      },
+      "focus_tags": [
+        "backend",
+        "api-development",
+        "microservices",
+        "system-integration"
+      ],
+      "tool_ids": [
+        "javascript",
+        "python",
+        "csharp",
+        "java",
+        "php",
+        "nodejs",
+        "express",
+        "nestjs",
+        "django",
+        "flask",
+        "aspnet-web-api",
+        "spring-boot",
+        "laravel",
+        "rabbitmq",
+        "jest",
+        "sql-server",
+        "oracle",
+        "postgresql",
+        "mysql",
+        "mongodb",
+        "cassandra",
+        "neo4j",
+        "docker",
+        "kubernetes",
+        "postman",
+        "testing",
+        "tdd"
+      ],
+      "experience_ids": [
+        "sig-senior-solution-developer",
+        "oriontek-senior-full-stack-developer",
+        "lidax-full-stack-developer"
+      ],
+      "project_ids": [
+        "gbp-data-ingestion"
+      ],
+      "status": "derived_specialization",
+      "education_ids": [
+        "uasd-computer-science",
+        "alberta-software-architecture"
+      ],
+      "course_ids": [
+        "devops-essential",
+        "server-management",
+        "scrum-foundation"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "full-stack-engineer",
+      "label": {
+        "en": "Full Stack Engineer",
+        "es": "Ingeniero Full Stack",
+        "fr": "Ingénieur Full Stack",
+        "pt": "Engenheiro Full Stack"
+      },
+      "classification": "specialization",
+      "evidence_level": "inferred_from_documented_work",
+      "summary": {
+        "en": "Combines frontend application development with backend services, APIs, and data persistence.",
+        "es": "Combina desarrollo frontend con servicios backend, APIs y persistencia de datos.",
+        "fr": "Associe le développement d’interfaces frontend à la création de services backend, d’API et de mécanismes de persistance des données.",
+        "pt": "Combina o desenvolvimento de interfaces frontend com serviços de backend, APIs e persistência de dados."
+      },
+      "focus_tags": [
+        "full-stack",
+        "frontend",
+        "backend",
+        "api-development"
+      ],
+      "tool_ids": [
+        "javascript",
+        "python",
+        "csharp",
+        "java",
+        "php",
+        "jquery",
+        "angular",
+        "vue",
+        "react",
+        "ionic",
+        "nodejs",
+        "express",
+        "nestjs",
+        "django",
+        "flask",
+        "aspnet-web-api",
+        "entity-framework",
+        "dotnet-core",
+        "xaml",
+        "spring-boot",
+        "swing",
+        "javafx",
+        "android",
+        "laravel",
+        "jest",
+        "sql-server",
+        "oracle",
+        "postgresql",
+        "mysql",
+        "mongodb",
+        "docker",
+        "kubernetes",
+        "postman",
+        "testing",
+        "tdd"
+      ],
+      "experience_ids": [
+        "sig-senior-solution-developer",
+        "oriontek-senior-full-stack-developer",
+        "lidax-full-stack-developer"
+      ],
+      "project_ids": [],
+      "status": "derived_specialization",
+      "education_ids": [
+        "uasd-computer-science",
+        "alberta-software-architecture"
+      ],
+      "course_ids": [
+        "devops-essential",
+        "server-management",
+        "scrum-foundation"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "data-quality-engineer",
+      "label": {
+        "en": "Data Quality Engineer",
+        "es": "Ingeniero de Calidad de Datos",
+        "fr": "Ingénieur qualité des données",
+        "pt": "Engenheiro de Qualidade de Dados"
+      },
+      "classification": "specialization",
+      "evidence_level": "documented",
+      "summary": {
+        "en": "Tests data models, investigates data incidents, validates records, and supports data reliability.",
+        "es": "Prueba modelos de datos, investiga incidentes, valida registros y contribuye a la confiabilidad de los datos.",
+        "fr": "Teste les modèles de données, analyse les incidents liés aux données, valide les enregistrements et contribue à la fiabilité des données.",
+        "pt": "Testa modelos de dados, investiga incidentes, valida registros e contribui para a confiabilidade dos dados."
+      },
+      "focus_tags": [
+        "data-quality",
+        "data-validation",
+        "testing",
+        "incident-analysis"
+      ],
+      "tool_ids": [
+        "sql",
+        "t-sql",
+        "pl-sql",
+        "sql-server",
+        "oracle",
+        "postgresql",
+        "as400",
+        "postman",
+        "python",
+        "pandas",
+        "power-bi",
+        "scrum",
+        "testing"
+      ],
+      "experience_ids": [
+        "fl-betances-data-quality-analyst",
+        "sig-data-specialist",
+        "sig-data-engineer"
+      ],
+      "project_ids": [
+        "call-qa-platform"
+      ],
+      "status": "derived_specialization",
+      "education_ids": [
+        "uasd-computer-science",
+        "colorado-data-warehousing",
+        "uc-san-diego-big-data"
+      ],
+      "course_ids": [
+        "google-data-analytics",
+        "scrum-foundation",
+        "ibm-data-engineer"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "cloud-data-engineer",
+      "label": {
+        "en": "Cloud Data Engineer",
+        "es": "Ingeniero de Datos Cloud",
+        "fr": "Ingénieur données Cloud",
+        "pt": "Engenheiro de Dados Cloud"
+      },
+      "classification": "specialization",
+      "evidence_level": "documented_and_context",
+      "summary": {
+        "en": "Builds cloud-based data ingestion, storage, transformation, and analytics workflows.",
+        "es": "Construye flujos cloud de ingesta, almacenamiento, transformación y analítica de datos.",
+        "fr": "Développe des flux cloud d’ingestion, de stockage, de transformation et d’analyse des données.",
+        "pt": "Desenvolve fluxos em nuvem para ingestão, armazenamento, transformação e análise de dados."
+      },
+      "focus_tags": [
+        "cloud",
+        "data-engineering",
+        "data-pipelines",
+        "azure",
+        "aws",
+        "gcp"
+      ],
+      "tool_ids": [
+        "python",
+        "sql",
+        "t-sql",
+        "spark",
+        "pyspark",
+        "microsoft-fabric",
+        "azure",
+        "azure-data-factory",
+        "databricks",
+        "gcp",
+        "bigquery",
+        "firebase",
+        "firestore",
+        "aws",
+        "iam",
+        "s3",
+        "aws-lambda",
+        "redshift",
+        "ibm-cloud",
+        "airflow",
+        "kafka",
+        "openshift",
+        "docker",
+        "kubernetes",
+        "delta-lake",
+        "postgresql",
+        "sql-server"
+      ],
+      "experience_ids": [
+        "sig-data-engineer",
+        "sig-data-specialist"
+      ],
+      "project_ids": [
+        "fabric-data-platform",
+        "ga4-marketing-operations",
+        "gbp-data-ingestion",
+        "paycor-hr-ingestion",
+        "toast-restaurant-operations"
+      ],
+      "status": "derived_specialization",
+      "education_ids": [
+        "uasd-ms-data-science-ai",
+        "uasd-computer-science",
+        "uc-san-diego-big-data",
+        "colorado-data-warehousing"
+      ],
+      "course_ids": [
+        "ibm-data-engineer",
+        "ibm-data-architecture",
+        "devops-essential",
+        "server-management"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "database-engineer",
+      "label": {
+        "en": "Database Engineer",
+        "es": "Ingeniero de Bases de Datos",
+        "fr": "Ingénieur bases de données",
+        "pt": "Engenheiro de Banco de Dados"
+      },
+      "classification": "specialization",
+      "evidence_level": "documented",
+      "summary": {
+        "en": "Works with relational and NoSQL database platforms, database objects, optimization, and data structures.",
+        "es": "Trabaja con plataformas relacionales y NoSQL, objetos de base de datos, optimización y estructuras de datos.",
+        "fr": "Travaille avec des plateformes de bases de données relationnelles et NoSQL, des objets de base de données, leur optimisation et les structures de données.",
+        "pt": "Trabalha com plataformas de bancos de dados relacionais e NoSQL, objetos de banco de dados, otimização e estruturas de dados."
+      },
+      "focus_tags": [
+        "databases",
+        "database-optimization",
+        "sql",
+        "nosql",
+        "data-modeling"
+      ],
+      "tool_ids": [
+        "sql",
+        "t-sql",
+        "pl-sql",
+        "sql-server",
+        "oracle",
+        "postgresql",
+        "mysql",
+        "mongodb",
+        "cassandra",
+        "neo4j",
+        "firestore",
+        "aws",
+        "azure",
+        "gcp",
+        "ibm-cloud",
+        "linux",
+        "windows-server"
+      ],
+      "experience_ids": [
+        "sig-solution-architect",
+        "sig-data-engineer",
+        "sig-data-specialist",
+        "fl-betances-data-quality-analyst",
+        "lidax-full-stack-developer"
+      ],
+      "project_ids": [
+        "fabric-data-platform",
+        "call-qa-platform",
+        "pipedrive-deals-dwh",
+        "paycor-hr-ingestion",
+        "toast-restaurant-operations"
+      ],
+      "status": "derived_specialization",
+      "education_ids": [
+        "uasd-computer-science",
+        "colorado-data-warehousing",
+        "alberta-software-architecture"
+      ],
+      "course_ids": [
+        "ibm-data-architecture",
+        "ibm-data-warehouse-engineer",
+        "server-management"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "data-scientist",
+      "label": {
+        "en": "Data Scientist",
+        "es": "Científico de Datos",
+        "fr": "Data Scientist",
+        "pt": "Cientista de Dados"
+      },
+      "classification": "emerging",
+      "evidence_level": "documented_training_and_tools",
+      "summary": {
+        "en": "A developing profile supported by Data Science and AI education and exposure to Python, R, analytics, and machine learning frameworks.",
+        "es": "Perfil en desarrollo respaldado por formación en Data Science e IA y exposición a Python, R, analítica y frameworks de machine learning.",
+        "fr": "Profil en développement, soutenu par une formation en science des données et en intelligence artificielle, ainsi que par une exposition à Python, R, à l’analytique et aux frameworks de machine learning.",
+        "pt": "Perfil em desenvolvimento, apoiado por formação em ciência de dados e inteligência artificial e contato com Python, R, análise de dados e frameworks de machine learning."
+      },
+      "focus_tags": [
+        "data-science",
+        "machine-learning",
+        "statistics",
+        "python",
+        "r"
+      ],
+      "tool_ids": [
+        "python",
+        "r",
+        "scala",
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "tensorflow",
+        "keras",
+        "pytorch",
+        "spark",
+        "sql",
+        "pl-sql",
+        "scikit-learn",
+        "jupyter-notebook"
+      ],
+      "experience_ids": [
+        "uasd-ai-model-analyst-contract",
+        "sig-data-engineer",
+        "sig-solution-architect",
+        "sig-data-specialist",
+        "fl-betances-data-quality-analyst"
+      ],
+      "project_ids": [
+        "thesis-guabancexio",
+        "oulad-data-science-etl"
+      ],
+      "status": "emerging_not_yet_proven_as_primary_role",
+      "education_ids": [
+        "uasd-ms-data-science-ai",
+        "uasd-computer-science",
+        "uc-san-diego-big-data"
+      ],
+      "course_ids": [
+        "ibm-data-science-specialization",
+        "google-data-analytics",
+        "intec-ai-diploma"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "ai-ml-engineer",
+      "label": {
+        "en": "AI / Machine Learning Engineer",
+        "es": "Ingeniero de IA / Machine Learning",
+        "fr": "Ingénieur IA / Machine Learning",
+        "pt": "Engenheiro de IA / Machine Learning"
+      },
+      "classification": "emerging",
+      "evidence_level": "documented_training_and_conversation_context",
+      "summary": {
+        "en": "An emerging direction involving model evaluation and machine learning frameworks; specific production ML engineering responsibilities need to be documented.",
+        "es": "Línea emergente relacionada con evaluación de modelos y frameworks de machine learning; falta documentar responsabilidades concretas de ingeniería ML en producción.",
+        "fr": "Orientation professionnelle émergente liée à l’évaluation de modèles et aux frameworks de machine learning ; les responsabilités précises en ingénierie ML en environnement de production restent à documenter.",
+        "pt": "Área profissional em desenvolvimento relacionada à avaliação de modelos e frameworks de machine learning; ainda é necessário documentar responsabilidades específicas de engenharia de ML em produção."
+      },
+      "focus_tags": [
+        "artificial-intelligence",
+        "machine-learning",
+        "model-evaluation",
+        "python"
+      ],
+      "tool_ids": [
+        "python",
+        "r",
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "tensorflow",
+        "keras",
+        "pytorch",
+        "ml-net",
+        "spark",
+        "pyspark",
+        "sql",
+        "scikit-learn",
+        "jupyter-notebook"
+      ],
+      "experience_ids": [
+        "uasd-ai-model-analyst-contract",
+        "sig-data-engineer",
+        "sig-solution-architect"
+      ],
+      "project_ids": [
+        "call-qa-platform",
+        "thesis-guabancexio",
+        "oulad-data-science-etl"
+      ],
+      "status": "emerging_needs_role_scope_and_project_evidence",
+      "education_ids": [
+        "uasd-ms-data-science-ai",
+        "uasd-computer-science",
+        "uc-san-diego-big-data"
+      ],
+      "course_ids": [
+        "ibm-data-science-specialization",
+        "intec-ai-diploma"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "ai-data-engineer",
+      "label": {
+        "en": "AI Data Engineer",
+        "es": "Ingeniero de Datos para IA",
+        "fr": "Ingénieur données IA",
+        "pt": "Engenheiro de Dados para IA"
+      },
+      "classification": "emerging",
+      "evidence_level": "inferred_from_data_and_ai_context",
+      "summary": {
+        "en": "Combines data engineering foundations with AI-oriented ingestion, evaluation, and analytics pipelines.",
+        "es": "Combina fundamentos de ingeniería de datos con pipelines de ingesta, evaluación y analítica orientados a IA.",
+        "fr": "Associe les fondamentaux de l’ingénierie des données à des pipelines d’ingestion, d’évaluation et d’analyse orientés vers l’IA.",
+        "pt": "Combina fundamentos de engenharia de dados com pipelines de ingestão, avaliação e análise orientados à IA."
+      },
+      "focus_tags": [
+        "data-engineering",
+        "artificial-intelligence",
+        "data-pipelines",
+        "model-evaluation"
+      ],
+      "tool_ids": [
+        "python",
+        "sql",
+        "t-sql",
+        "pyspark",
+        "spark",
+        "microsoft-fabric",
+        "delta-lake",
+        "pandas",
+        "numpy",
+        "tensorflow",
+        "pytorch",
+        "scikit-learn",
+        "azure-data-factory",
+        "databricks"
+      ],
+      "experience_ids": [
+        "sig-data-engineer",
+        "sig-data-specialist",
+        "sig-solution-architect",
+        "lidax-full-stack-developer",
+        "uasd-ai-model-analyst-contract"
+      ],
+      "project_ids": [
+        "call-qa-platform"
+      ],
+      "status": "potential_specialization",
+      "education_ids": [
+        "uasd-ms-data-science-ai",
+        "uasd-computer-science",
+        "uc-san-diego-big-data",
+        "colorado-data-warehousing"
+      ],
+      "course_ids": [
+        "ibm-data-science-specialization",
+        "ibm-data-engineer",
+        "ibm-data-architecture",
+        "intec-ai-diploma"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    },
+    {
+      "id": "technical-instructor",
+      "label": {
+        "en": "Technical Instructor",
+        "es": "Instructor Técnico",
+        "fr": "Formateur technique",
+        "pt": "Instrutor Técnico"
+      },
+      "classification": "complementary",
+      "evidence_level": "inferred_from_documented_technical_projects_and_tools",
+      "summary": {
+        "en": "Complementary technical instruction profile grounded in documented technical education, certifications, and engineering knowledge. It does not claim formal instructor employment.",
+        "es": "Perfil complementario de formación técnica respaldado por educación técnica, certificaciones y conocimientos de ingeniería documentados. No afirma experiencia laboral formal como instructor.",
+        "fr": "Profil complémentaire de formation technique fondé sur une formation technique, des certifications et des connaissances en ingénierie documentées. Il ne revendique pas d'emploi formel comme formateur.",
+        "pt": "Perfil complementar de formação técnica fundamentado em formação técnica, certificações e conhecimentos de engenharia documentados. Não afirma experiência profissional formal como instrutor."
+      },
+      "focus_tags": [
+        "technical-training",
+        "data-engineering",
+        "databases",
+        "business-intelligence",
+        "cloud"
+      ],
+      "tool_ids": [
+        "python",
+        "sql",
+        "javascript",
+        "csharp",
+        "java",
+        "php",
+        "angular",
+        "react",
+        "vue",
+        "nestjs",
+        "django",
+        "flask",
+        "aspnet-web-api",
+        "docker",
+        "kubernetes",
+        "postman",
+        "power-bi",
+        "scrum",
+        "tdd",
+        "testing"
+      ],
+      "experience_ids": [],
+      "project_ids": [
+        "fabric-data-platform",
+        "call-qa-platform",
+        "oulad-data-science-etl"
+      ],
+      "status": "derived_specialization",
+      "education_ids": [
+        "uasd-computer-science",
+        "alberta-software-architecture"
+      ],
+      "course_ids": [
+        "devops-essential",
+        "server-management",
+        "scrum-foundation"
+      ],
+      "language_ids": [
+        "english",
+        "spanish",
+        "french",
+        "portuguese"
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "id": "sig-solution-architect",
+      "employer": "SIG GROUP",
+      "location": "Santo Domingo, Dominican Republic",
+      "start_date": "2021-02",
+      "end_date": "2025-06",
+      "title": {
+        "en": "Solution Architect",
+        "es": "Arquitecto de Soluciones",
+        "fr": "Architecte de solutions",
+        "pt": "Arquiteto de Soluções"
+      },
+      "description": {
+        "en": "Developed system solutions integrating business intelligence and big data techniques. Designed API architecture connecting servers, optimized database objects, mined data from non-normalized and unstructured resources, and built visualizations.",
+        "es": "Desarrolló soluciones de sistemas integrando técnicas de inteligencia de negocios y big data. Diseñó arquitectura de APIs para comunicar servidores, optimizó objetos de bases de datos, extrajo datos de recursos no normalizados y no estructurados, y construyó visualizaciones.",
+        "fr": "A conçu des solutions système intégrant des techniques d’informatique décisionnelle et de big data. A défini l’architecture d’API reliant des serveurs, optimisé des objets de base de données, extrait des données de sources non normalisées et non structurées, et réalisé des visualisations.",
+        "pt": "Desenvolveu soluções de sistemas integrando técnicas de inteligência de negócios e big data. Projetou a arquitetura de APIs para conectar servidores, otimizou objetos de banco de dados, extraiu dados de fontes não normalizadas e não estruturadas e criou visualizações."
+      },
+      "tools": [
+        "SSIS",
+        "SSRS",
+        "Power BI",
+        "Python",
+        "Cisco Webex integration",
+        "Angular",
+        "ASP.NET Web API",
+        "SQL Server",
+        "PostgreSQL",
+        "MongoDB",
+        "Docker",
+        "Scrum",
+        "Postman"
+      ],
+      "tags": [
+        "solution-architecture",
+        "system-integration",
+        "api-architecture",
+        "business-intelligence",
+        "big-data",
+        "database-optimization",
+        "visualization"
+      ],
+      "source": "DATA ENGINEER- MICHAEL VENTURA(7).pdf; SOLUTION ARCHITECT - MICHAEL VENTURA(2).pdf; CV SOFTWARE ENGINEER - MICHAEL VENTURA.pdf",
+      "confidence": "documented",
+      "employment_relationship": "concurrent_roles",
+      "employment_status": "ended",
+      "relationship_note": "Los cargos se desempeñaron concurrentemente dentro de una misma relación laboral; no deben contarse como empleos separados.",
+      "dates_confirmation": "user_confirmed",
+      "employment_id": "employment-sig-group-2021-2025",
+      "role_type": "job_title",
+      "location_localized": {
+        "fr": "Saint-Domingue, République dominicaine",
+        "pt": "Santo Domingo, República Dominicana",
+        "es": "Santo Domingo, República Dominicana"
+      }
+    },
+    {
+      "id": "sig-data-engineer",
+      "employer": "SIG GROUP",
+      "location": "Santo Domingo, Dominican Republic",
+      "start_date": "2021-02",
+      "end_date": "2025-06",
+      "title": {
+        "en": "Data Engineer",
+        "es": "Ingeniero de Datos",
+        "fr": "Ingénieur données",
+        "pt": "Engenheiro de Dados"
+      },
+      "description": {
+        "en": "Developed data warehouse solutions integrating data through business intelligence and big data techniques. Designed data warehouse architecture, optimized database objects, mined data from non-normalized and unstructured resources, and built visualizations.",
+        "es": "Desarrolló soluciones de data warehouse integrando datos mediante técnicas de inteligencia de negocios y big data. Diseñó arquitectura de data warehouse, optimizó objetos de bases de datos, extrajo datos de recursos no normalizados y no estructurados, y construyó visualizaciones.",
+        "fr": "A développé des solutions d’entrepôt de données intégrant des données au moyen de techniques d’informatique décisionnelle et de big data. A conçu l’architecture de l’entrepôt, optimisé des objets de base de données, extrait des données de sources non normalisées et non structurées, et réalisé des visualisations.",
+        "pt": "Desenvolveu soluções de data warehouse integrando dados por meio de técnicas de inteligência de negócios e big data. Projetou a arquitetura do data warehouse, otimizou objetos de banco de dados, extraiu dados de fontes não normalizadas e não estruturadas e criou visualizações."
+      },
+      "tools": [
+        "ASP.NET Web API",
+        "SQL Server",
+        "PostgreSQL",
+        "Oracle",
+        "SSIS",
+        "Pentaho",
+        "Power BI",
+        "SSRS",
+        "SAP",
+        "Postman"
+      ],
+      "tags": [
+        "data-engineering",
+        "etl",
+        "data-warehouse",
+        "data-integration",
+        "business-intelligence",
+        "big-data"
+      ],
+      "source": "DATA ENGINEER- MICHAEL VENTURA(7).pdf; SOLUTION ARCHITECT - MICHAEL VENTURA(2).pdf; CV SOFTWARE ENGINEER - MICHAEL VENTURA.pdf",
+      "confidence": "documented",
+      "employment_relationship": "concurrent_roles",
+      "employment_status": "ended",
+      "relationship_note": "Los cargos se desempeñaron concurrentemente dentro de una misma relación laboral; no deben contarse como empleos separados.",
+      "dates_confirmation": "user_confirmed",
+      "employment_id": "employment-sig-group-2021-2025",
+      "role_type": "job_title",
+      "location_localized": {
+        "fr": "Saint-Domingue, République dominicaine",
+        "pt": "Santo Domingo, República Dominicana",
+        "es": "Santo Domingo, República Dominicana"
+      }
+    },
+    {
+      "id": "sig-data-specialist",
+      "employer": "SIG GROUP",
+      "location": "Santo Domingo, Dominican Republic",
+      "start_date": "2021-02",
+      "end_date": "2025-06",
+      "title": {
+        "en": "Data Specialist",
+        "es": "Especialista de Datos",
+        "fr": "Spécialiste des données",
+        "pt": "Especialista de Dados"
+      },
+      "description": {
+        "en": "Managed a data warehouse environment, supported users with server-object issues, maintained and optimized the server environment and related objects, and developed packages and solutions as required.",
+        "es": "Administró un entorno de data warehouse, brindó soporte a usuarios con incidencias de objetos de servidor, mantuvo y optimizó el entorno y sus objetos, y desarrolló paquetes y soluciones según las necesidades.",
+        "fr": "A administré un environnement d’entrepôt de données, accompagné les utilisateurs dans la résolution de problèmes liés aux objets serveur, assuré la maintenance et l’optimisation de l’environnement et de ses objets, et développé des packages et des solutions selon les besoins.",
+        "pt": "Administrou um ambiente de data warehouse, prestou suporte aos usuários em problemas relacionados a objetos do servidor, manteve e otimizou o ambiente e seus objetos e desenvolveu pacotes e soluções conforme necessário."
+      },
+      "tools": [
+        "SQL Server",
+        "Oracle",
+        "SSIS",
+        "SSAS",
+        "SSRS",
+        "Postman"
+      ],
+      "tags": [
+        "data-warehouse",
+        "database-administration",
+        "data-integration",
+        "support",
+        "optimization"
+      ],
+      "source": "DATA ENGINEER- MICHAEL VENTURA(7).pdf; SOLUTION ARCHITECT - MICHAEL VENTURA(2).pdf; CV SOFTWARE ENGINEER - MICHAEL VENTURA.pdf",
+      "confidence": "documented",
+      "employment_relationship": "concurrent_roles",
+      "employment_status": "ended",
+      "relationship_note": "Los cargos se desempeñaron concurrentemente dentro de una misma relación laboral; no deben contarse como empleos separados.",
+      "dates_confirmation": "user_confirmed",
+      "employment_id": "employment-sig-group-2021-2025",
+      "role_type": "job_title",
+      "location_localized": {
+        "fr": "Saint-Domingue, République dominicaine",
+        "pt": "Santo Domingo, República Dominicana",
+        "es": "Santo Domingo, República Dominicana"
+      }
+    },
+    {
+      "id": "sig-senior-solution-developer",
+      "employer": "SIG GROUP",
+      "location": "Santo Domingo, Dominican Republic",
+      "start_date": "2021-02",
+      "end_date": "2025-06",
+      "title": {
+        "en": "Senior Solution Developer",
+        "es": "Desarrollador Senior de Soluciones",
+        "fr": "Développeur senior de solutions",
+        "pt": "Desenvolvedor Sênior de Soluções"
+      },
+      "description": {
+        "en": "Developed software solutions integrating business data and supporting business processes. Worked with a team using Angular, React, KThinker, ASP.NET Web API, SQL Server, Oracle, Docker, AWS SES, OpenShift, Azure, MongoDB, Jest, TDD, and Scrum.",
+        "es": "Desarrolló soluciones de software para integrar datos empresariales y establecer procesos de negocio. Trabajó con un equipo utilizando Angular, React, KThinker, ASP.NET Web API, SQL Server, Oracle, Docker, AWS SES, OpenShift, Azure, MongoDB, Jest, TDD y Scrum.",
+        "fr": "A développé des solutions logicielles intégrant des données d’entreprise et prenant en charge les processus métier. A travaillé au sein d’une équipe utilisant Angular, React, KThinker, ASP.NET Web API, SQL Server, Oracle, Docker, AWS SES, OpenShift, Azure, MongoDB, Jest, TDD et Scrum.",
+        "pt": "Desenvolveu soluções de software para integrar dados corporativos e apoiar processos de negócio. Trabalhou em equipe utilizando Angular, React, KThinker, ASP.NET Web API, SQL Server, Oracle, Docker, AWS SES, OpenShift, Azure, MongoDB, Jest, TDD e Scrum."
+      },
+      "tools": [
+        "Angular",
+        "React",
+        "KThinker",
+        "ASP.NET Web API",
+        "SQL Server",
+        "Oracle",
+        "Docker",
+        "AWS SES",
+        "OpenShift",
+        "Azure",
+        "MongoDB",
+        "Jest",
+        "TDD",
+        "Scrum"
+      ],
+      "tags": [
+        "software-engineering",
+        "solution-development",
+        "system-integration",
+        "api-development"
+      ],
+      "source": "CV SOFTWARE ENGINEER - MICHAEL VENTURA.pdf",
+      "confidence": "documented",
+      "employment_relationship": "concurrent_roles",
+      "employment_status": "ended",
+      "relationship_note": "Cargo concurrente dentro de la misma relación laboral en SIG GROUP; fechas generales confirmadas por el usuario. El CV de Software Engineer presenta un período distinto para SIG GROUP, registrado en source_conflicts.",
+      "dates_confirmation": "user_confirmed",
+      "employment_id": "employment-sig-group-2021-2025",
+      "role_type": "formal_job_title",
+      "title_confirmation": "user_confirmed_formal_title",
+      "location_localized": {
+        "fr": "Saint-Domingue, République dominicaine",
+        "pt": "Santo Domingo, República Dominicana",
+        "es": "Santo Domingo, República Dominicana"
+      }
+    },
+    {
+      "id": "fl-betances-data-quality-analyst",
+      "employer": "FL BETANCES",
+      "location": "Santo Domingo, Dominican Republic",
+      "start_date": "2019-09",
+      "end_date": "2020-06",
+      "title": {
+        "en": "Data Quality Analyst",
+        "es": "Analista de Calidad de Datos",
+        "fr": "Analyste qualité des données",
+        "pt": "Analista de Qualidade de Dados"
+      },
+      "description": {
+        "en": "Tested data models, reported failures, and researched incidents.",
+        "es": "Probó modelos de datos, reportó fallos e investigó incidentes.",
+        "fr": "A testé des modèles de données, signalé des défaillances et analysé des incidents.",
+        "pt": "Testou modelos de dados, relatou falhas e investigou incidentes."
+      },
+      "tools": [
+        "Postman",
+        "AS400",
+        "SQL Server",
+        "Scrum",
+        "Oracle"
+      ],
+      "tags": [
+        "data-quality",
+        "testing",
+        "incident-analysis",
+        "data-validation"
+      ],
+      "source": "DATA ENGINEER- MICHAEL VENTURA(6).pdf",
+      "confidence": "documented",
+      "employment_id": "employment-fl-betances-2019-2020",
+      "role_type": "job_title",
+      "end_date_confirmation": "user_confirmed",
+      "location_localized": {
+        "fr": "Saint-Domingue, République dominicaine",
+        "pt": "Santo Domingo, República Dominicana",
+        "es": "Santo Domingo, República Dominicana"
+      }
+    },
+    {
+      "id": "oriontek-senior-full-stack-developer",
+      "employer": "ORIONTEK",
+      "client": "Aspire Software",
+      "location": "Santo Domingo, Dominican Republic",
+      "start_date": "2021-09",
+      "end_date": "2023-09",
+      "title": {
+        "en": "Senior Full Stack Developer",
+        "es": "Desarrollador Full Stack Senior",
+        "fr": "Développeur Full Stack senior",
+        "pt": "Desenvolvedor Full Stack Sênior"
+      },
+      "description": {
+        "en": "Developed software solutions by analyzing business rules, designing architectures, and proposing and implementing software solutions. Technologies listed in the CV: Vue, React, C#, SQL Server, Laravel, Scrum, and Postman.",
+        "es": "Desarrolló soluciones de software mediante el análisis de reglas de negocio, diseño de arquitecturas y propuesta e implementación de soluciones. Tecnologías indicadas en el CV: Vue, React, C#, SQL Server, Laravel, Scrum y Postman.",
+        "fr": "A développé des solutions logicielles en analysant les règles métier, en concevant des architectures et en proposant puis en mettant en œuvre des solutions. Technologies mentionnées dans le CV : Vue, React, C#, SQL Server, Laravel, Scrum et Postman.",
+        "pt": "Desenvolveu soluções de software por meio da análise de regras de negócio, do projeto de arquiteturas e da proposição e implementação de soluções. Tecnologias listadas no currículo: Vue, React, C#, SQL Server, Laravel, Scrum e Postman."
+      },
+      "tools": [
+        "Vue",
+        "React",
+        "C#",
+        "SQL Server",
+        "Laravel",
+        "Scrum",
+        "Postman"
+      ],
+      "tags": [
+        "software-engineering",
+        "full-stack-development",
+        "solution-architecture"
+      ],
+      "source": "CV SOFTWARE ENGINEER - MICHAEL VENTURA.pdf",
+      "confidence": "documented",
+      "employment_relationship": "employee_of_oriontek_client_aspire_software",
+      "relationship_note": "El usuario confirmó que ORIONTEK era el empleador y Aspire Software el cliente.",
+      "dates_confirmation": "user_confirmed",
+      "employment_id": "employment-oriontek-2021-2023",
+      "role_type": "job_title",
+      "location_localized": {
+        "fr": "Saint-Domingue, République dominicaine",
+        "pt": "Santo Domingo, República Dominicana",
+        "es": "Santo Domingo, República Dominicana"
+      }
+    },
+    {
+      "id": "lidax-full-stack-developer",
+      "employer": "LIDAX CONSULTING",
+      "location": "Santo Domingo, Dominican Republic",
+      "start_date": "2020-06",
+      "end_date": "2020-12",
+      "title": {
+        "en": "Full Stack Developer",
+        "es": "Desarrollador Full Stack",
+        "fr": "Développeur Full Stack",
+        "pt": "Desenvolvedor Full Stack"
+      },
+      "description": {
+        "en": "Developed software solutions connecting server-side components using NoSQL databases and backend-as-a-service solutions; created microservices, optimized and cleaned data, and integrated data between servers. Technologies listed in the CV: Vue, React, Express, MySQL, Back4App, Docker, Postman, AWS Lambda, and AWS S3.",
+        "es": "Desarrolló soluciones de software conectando componentes del lado del servidor mediante bases de datos NoSQL y soluciones backend-as-a-service; creó microservicios, optimizó y limpió datos, e integró datos entre servidores. Tecnologías indicadas en el CV: Vue, React, Express, MySQL, Back4App, Docker, Postman, AWS Lambda y AWS S3.",
+        "fr": "A développé des solutions logicielles reliant des composants côté serveur à l’aide de bases NoSQL et de solutions backend-as-a-service ; a créé des microservices, optimisé et nettoyé des données, et intégré des données entre serveurs. Technologies mentionnées dans le CV : Vue, React, Express, MySQL, Back4App, Docker, Postman, AWS Lambda et AWS S3.",
+        "pt": "Desenvolveu soluções de software conectando componentes do lado do servidor por meio de bancos de dados NoSQL e soluções backend as a service; criou microsserviços, otimizou e limpou dados e integrou dados entre servidores. Tecnologias listadas no currículo: Vue, React, Express, MySQL, Back4App, Docker, Postman, AWS Lambda e AWS S3."
+      },
+      "tools": [
+        "Vue",
+        "React",
+        "Express",
+        "MySQL",
+        "Back4App",
+        "Docker",
+        "Postman",
+        "AWS Lambda",
+        "AWS S3"
+      ],
+      "tags": [
+        "software-engineering",
+        "full-stack-development",
+        "microservices",
+        "data-integration"
+      ],
+      "source": "CV SOFTWARE ENGINEER - MICHAEL VENTURA.pdf; SOLUTION ARCHITECT - MICHAEL VENTURA(2).pdf",
+      "confidence": "documented",
+      "dates_confirmation": "user_confirmed",
+      "employment_id": "employment-lidax-2020",
+      "role_type": "job_title",
+      "concurrency_confirmation": "user_confirmed_concurrent_with_uasd",
+      "location_localized": {
+        "fr": "Saint-Domingue, République dominicaine",
+        "pt": "Santo Domingo, República Dominicana",
+        "es": "Santo Domingo, República Dominicana"
+      }
+    },
+    {
+      "id": "uasd-ai-model-analyst-contract",
+      "employer": "Universidad Autónoma de Santo Domingo",
+      "engagement_type": "contract",
+      "location": "Dominican Republic",
+      "start_date": "2020-05",
+      "end_date": "2020-11",
+      "title": {
+        "en": "Artificial Intelligence Model Analyst",
+        "es": "Analista de Modelos de Inteligencia Artificial",
+        "fr": "Analyste de modèles d’intelligence artificielle",
+        "pt": "Analista de Modelos de Inteligência Artificial"
+      },
+      "description": {
+        "en": "Analyzed and developed machine learning models to predict interactions among computational nodes using government data sources.",
+        "es": "Analizó y desarrolló modelos de machine learning para predecir la interacción de nodos computacionales utilizando fuentes de datos gubernamentales.",
+        "fr": "A analysé et développé des modèles de machine learning visant à prédire les interactions entre des nœuds informatiques à partir de sources de données gouvernementales.",
+        "pt": "Analisou e desenvolveu modelos de machine learning para prever interações entre nós computacionais utilizando fontes de dados governamentais."
+      },
+      "responsibilities_user_supplied": "Análisis y desarrollo de modelos de machine learning para predicción de interacción de nodos computacionales usando datasources gubernamentales.",
+      "tools": [],
+      "tags": [
+        "artificial-intelligence",
+        "machine-learning",
+        "predictive-modeling",
+        "data-analysis"
+      ],
+      "source": "User confirmation; CVs mention a two-year AI Model Analyst experience claim but do not provide employer, dates, or responsibilities.",
+      "confidence": "conversation_context",
+      "dates_confirmation": "user_confirmed",
+      "engagement_confirmation": "user_confirmed",
+      "details_confirmation": "user_supplied",
+      "employment_id": "contract-uasd-ai-2020",
+      "role_type": "contract_role",
+      "location_localized": {
+        "fr": "Saint-Domingue, République dominicaine",
+        "pt": "Santo Domingo, República Dominicana",
+        "es": "Santo Domingo, República Dominicana"
+      }
+    }
+  ],
+  "additional_work_history_mentions": [
+    {
+      "employer": "ORIONTEK",
+      "details": "Senior Full Stack Developer; 2021-09 to 2023-09.",
+      "confidence": "documented",
+      "note": "El usuario confirmó ORIONTEK como empleador y Aspire Software como cliente.",
+      "client": "Aspire Software",
+      "status": "resolved"
+    },
+    {
+      "employer": "LIDAX CONSULTING",
+      "details": "Full Stack Developer; 2020-06 to 2020-12.",
+      "confidence": "documented",
+      "note": "Cargo y fechas confirmados por el usuario y contrastados con los CV.",
+      "status": "resolved"
+    }
+  ],
+  "education": [
+    {
+      "id": "uasd-ms-data-science-ai",
+      "institution": "Universidad Autónoma de Santo Domingo",
+      "location": "Dominican Republic",
+      "program": "Data Science & Artificial Intelligence Master Degree",
+      "status": "Current as stated in CV",
+      "completion_date": null,
+      "source": "DATA ENGINEER- MICHAEL VENTURA(6).pdf",
+      "confidence": "documented",
+      "program_localized": {
+        "fr": "Master en science des données et intelligence artificielle",
+        "pt": "Mestrado em Ciência de Dados e Inteligência Artificial",
+        "en": "Master's Degree in Data Science and Artificial Intelligence",
+        "es": "Maestría en Ciencia de Datos e Inteligencia Artificial"
+      },
+      "status_localized": {
+        "fr": "En cours (selon le CV source)",
+        "pt": "Em andamento (conforme o currículo de origem)",
+        "en": "Current as stated in CV",
+        "es": "En curso, según el CV"
+      }
+    },
+    {
+      "id": "uasd-computer-science",
+      "institution": "Universidad Autónoma de Santo Domingo",
+      "location": "Dominican Republic",
+      "program": "Computer Science Degree",
+      "completion_year": 2022,
+      "source": "DATA ENGINEER- MICHAEL VENTURA(6).pdf",
+      "confidence": "documented",
+      "program_localized": {
+        "fr": "Diplôme en informatique",
+        "pt": "Graduação em Ciência da Computação",
+        "en": "Computer Science",
+        "es": "Ciencias de la Computación"
+      }
+    },
+    {
+      "id": "uc-san-diego-big-data",
+      "institution": "University of San Diego",
+      "location": "United States",
+      "program": "Big Data Specialization",
+      "completion_year": 2025,
+      "source": "DATA ENGINEER- MICHAEL VENTURA(6).pdf",
+      "confidence": "documented",
+      "program_localized": {
+        "fr": "Spécialisation en Big Data",
+        "pt": "Especialização em Big Data",
+        "en": "Big Data Specialization",
+        "es": "Especialización en Big Data"
+      }
+    },
+    {
+      "id": "colorado-data-warehousing",
+      "institution": "University of Colorado Systems",
+      "location": "United States",
+      "program": "Data Warehousing for Business Intelligence Specialization",
+      "completion_year": 2024,
+      "source": "DATA ENGINEER- MICHAEL VENTURA(6).pdf",
+      "confidence": "documented",
+      "program_localized": {
+        "fr": "Spécialisation en entreposage de données pour l’informatique décisionnelle",
+        "pt": "Especialização em Data Warehousing para Inteligência de Negócios",
+        "en": "Data Warehousing",
+        "es": "Almacenes de Datos"
+      }
+    },
+    {
+      "id": "alberta-software-architecture",
+      "institution": "University of Alberta",
+      "location": "Canada",
+      "program": "Software Design and Architecture",
+      "completion_year": 2023,
+      "source": "DATA ENGINEER- MICHAEL VENTURA(6).pdf",
+      "confidence": "documented",
+      "program_localized": {
+        "fr": "Conception et architecture logicielle",
+        "pt": "Projeto e Arquitetura de Software",
+        "en": "Software Architecture",
+        "es": "Arquitectura de Software"
+      }
+    }
+  ],
+  "courses_and_certificates": [
+    {
+      "id": "ibm-data-architecture",
+      "name": "IBM Data Architecture",
+      "year": 2025,
+      "source": "CV",
+      "confidence": "documented",
+      "name_localized": {
+        "fr": "Architecture des données IBM",
+        "pt": "Arquitetura de Dados IBM",
+        "es": "Arquitectura de Datos de IBM"
+      }
+    },
+    {
+      "id": "ibm-data-science-specialization",
+      "name": "IBM Data Science Specialization",
+      "year": 2024,
+      "source": "CV",
+      "confidence": "documented",
+      "name_localized": {
+        "fr": "Spécialisation IBM en science des données",
+        "pt": "Especialização IBM em Ciência de Dados",
+        "es": "Especialización en Ciencia de Datos de IBM"
+      }
+    },
+    {
+      "id": "ibm-data-warehouse-engineer",
+      "name": "IBM Data Warehouse Engineer Specialization",
+      "year": 2023,
+      "source": "CV",
+      "confidence": "documented",
+      "name_localized": {
+        "fr": "Spécialisation IBM en ingénierie des entrepôts de données",
+        "pt": "Especialização IBM em Engenharia de Data Warehouse",
+        "es": "Especialización en Ingeniería de Data Warehouse de IBM"
+      }
+    },
+    {
+      "id": "ibm-data-engineer",
+      "name": "IBM Data Engineer Specialization",
+      "year": 2023,
+      "source": "CV",
+      "confidence": "documented",
+      "name_localized": {
+        "fr": "Spécialisation IBM en ingénierie des données",
+        "pt": "Especialização IBM em Engenharia de Dados",
+        "es": "Especialización en Ingeniería de Datos de IBM"
+      }
+    },
+    {
+      "id": "google-data-analytics",
+      "name": "Google Data Analytics",
+      "year": 2022,
+      "source": "CV",
+      "confidence": "documented",
+      "name_localized": {
+        "fr": "Analyse de données Google",
+        "pt": "Análise de Dados do Google",
+        "es": "Análisis de Datos de Google"
+      }
+    },
+    {
+      "id": "intec-ai-diploma",
+      "name": "Artificial Intelligence Diploma - INTEC",
+      "year": 2020,
+      "source": "CV",
+      "confidence": "documented",
+      "name_localized": {
+        "fr": "Diplôme en intelligence artificielle – INTEC",
+        "pt": "Diploma em Inteligência Artificial – INTEC",
+        "es": "Diplomado en Inteligencia Artificial del INTEC"
+      }
+    },
+    {
+      "id": "devops-essential",
+      "name": "DevOps Essential Professional",
+      "year": 2020,
+      "source": "CV",
+      "confidence": "documented",
+      "name_localized": {
+        "fr": "DevOps Essential Professional",
+        "pt": "DevOps Essential Professional",
+        "es": "Fundamentos Profesionales de DevOps"
+      }
+    },
+    {
+      "id": "server-management",
+      "name": "Server Management",
+      "year": 2019,
+      "source": "CV",
+      "confidence": "documented",
+      "name_localized": {
+        "fr": "Administration des serveurs",
+        "pt": "Gerenciamento de Servidores",
+        "es": "Administración de Servidores"
+      }
+    },
+    {
+      "id": "scrum-foundation",
+      "name": "Scrum Foundation Professional",
+      "year": 2019,
+      "source": "CV",
+      "confidence": "documented",
+      "name_localized": {
+        "fr": "Scrum Foundation Professional",
+        "pt": "Scrum Foundation Professional",
+        "es": "Fundamentos Profesionales de Scrum"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "programming-language",
+      "tags": [
+        "software-engineering",
+        "data-engineering",
+        "data-science",
+        "artificial-intelligence"
+      ],
+      "evidence": [
+        "CV",
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "query-language",
+      "tags": [
+        "data-engineering",
+        "database-engineering",
+        "data-warehouse",
+        "analytics"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "t-sql",
+      "name": "T-SQL",
+      "category": "query-language",
+      "tags": [
+        "data-engineering",
+        "database-engineering",
+        "data-warehouse"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "pl-sql",
+      "name": "PL/SQL",
+      "category": "query-language",
+      "tags": [
+        "data-engineering",
+        "database-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "r",
+      "name": "R",
+      "category": "programming-language",
+      "tags": [
+        "data-science",
+        "analytics"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "scala",
+      "name": "Scala",
+      "category": "programming-language",
+      "tags": [
+        "data-engineering",
+        "big-data"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "category": "python-library",
+      "tags": [
+        "data-science",
+        "data-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "pandas",
+      "name": "Pandas",
+      "category": "python-library",
+      "tags": [
+        "data-engineering",
+        "data-science",
+        "analytics"
+      ],
+      "evidence": [
+        "CV",
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "matplotlib",
+      "name": "Matplotlib",
+      "category": "python-library",
+      "tags": [
+        "data-science",
+        "analytics"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "category": "machine-learning-framework",
+      "tags": [
+        "artificial-intelligence",
+        "machine-learning",
+        "data-science"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "keras",
+      "name": "Keras",
+      "category": "machine-learning-framework",
+      "tags": [
+        "artificial-intelligence",
+        "machine-learning",
+        "data-science"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "machine-learning-framework",
+      "tags": [
+        "artificial-intelligence",
+        "machine-learning",
+        "data-science"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "scrapy",
+      "name": "Scrapy",
+      "category": "python-framework",
+      "tags": [
+        "data-engineering",
+        "web-scraping"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "spark",
+      "name": "Apache Spark",
+      "category": "big-data-framework",
+      "tags": [
+        "data-engineering",
+        "big-data",
+        "data-architecture"
+      ],
+      "evidence": [
+        "CV",
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "pyspark",
+      "name": "PySpark",
+      "category": "big-data-framework",
+      "tags": [
+        "data-engineering",
+        "big-data",
+        "data-architecture"
+      ],
+      "evidence": [
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "django",
+      "name": "Django",
+      "category": "backend-framework",
+      "tags": [
+        "software-engineering",
+        "backend",
+        "full-stack"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "category": "backend-framework",
+      "tags": [
+        "software-engineering",
+        "backend",
+        "full-stack"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "nestjs",
+      "name": "NestJS",
+      "category": "backend-framework",
+      "tags": [
+        "software-engineering",
+        "backend",
+        "api-development"
+      ],
+      "evidence": [
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "category": "frontend-framework",
+      "tags": [
+        "software-engineering",
+        "frontend",
+        "full-stack"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "frontend-framework",
+      "tags": [
+        "software-engineering",
+        "frontend",
+        "full-stack"
+      ],
+      "evidence": [
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "vue",
+      "name": "Vue",
+      "category": "frontend-framework",
+      "tags": [
+        "software-engineering",
+        "frontend",
+        "full-stack"
+      ],
+      "evidence": [
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "aspnet-web-api",
+      "name": "ASP.NET Web API",
+      "category": "backend-framework",
+      "tags": [
+        "software-engineering",
+        "backend",
+        "api-development",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ",
+      "category": "messaging",
+      "tags": [
+        "software-engineering",
+        "backend",
+        "microservices",
+        "system-integration"
+      ],
+      "evidence": [
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "jest",
+      "name": "Jest",
+      "category": "testing-framework",
+      "tags": [
+        "software-engineering",
+        "backend",
+        "testing"
+      ],
+      "evidence": [
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "sql-server",
+      "name": "Microsoft SQL Server",
+      "category": "database",
+      "tags": [
+        "data-engineering",
+        "database-engineering",
+        "data-warehouse",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV",
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle Database",
+      "category": "database",
+      "tags": [
+        "data-engineering",
+        "database-engineering",
+        "data-warehouse"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "database",
+      "tags": [
+        "data-engineering",
+        "database-engineering",
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV",
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "category": "database",
+      "tags": [
+        "data-engineering",
+        "database-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "category": "nosql-database",
+      "tags": [
+        "software-engineering",
+        "database-engineering",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "cassandra",
+      "name": "Cassandra",
+      "category": "nosql-database",
+      "tags": [
+        "data-engineering",
+        "database-engineering",
+        "big-data"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "neo4j",
+      "name": "Neo4j",
+      "category": "graph-database",
+      "tags": [
+        "data-engineering",
+        "database-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "as400",
+      "name": "AS/400",
+      "category": "enterprise-platform",
+      "tags": [
+        "data-quality",
+        "database-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "ssis",
+      "name": "SQL Server Integration Services (SSIS)",
+      "category": "etl-tool",
+      "tags": [
+        "data-engineering",
+        "data-warehouse",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "ssas",
+      "name": "SQL Server Analysis Services (SSAS)",
+      "category": "olap-tool",
+      "tags": [
+        "data-warehouse",
+        "business-intelligence",
+        "analytics"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "ssrs",
+      "name": "SQL Server Reporting Services (SSRS)",
+      "category": "reporting-tool",
+      "tags": [
+        "business-intelligence",
+        "analytics",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "pentaho",
+      "name": "Pentaho",
+      "category": "data-integration-tool",
+      "tags": [
+        "data-engineering",
+        "etl",
+        "data-warehouse"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "power-bi",
+      "name": "Power BI",
+      "category": "business-intelligence-tool",
+      "tags": [
+        "business-intelligence",
+        "analytics",
+        "data-engineering",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV",
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "dax",
+      "name": "DAX",
+      "category": "analytics-language",
+      "tags": [
+        "business-intelligence",
+        "analytics",
+        "power-bi"
+      ],
+      "evidence": [
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "tableau",
+      "name": "Tableau",
+      "category": "business-intelligence-tool",
+      "tags": [
+        "business-intelligence",
+        "analytics"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "microstrategy",
+      "name": "MicroStrategy",
+      "category": "business-intelligence-tool",
+      "tags": [
+        "business-intelligence",
+        "analytics"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "cognos",
+      "name": "IBM Cognos",
+      "category": "business-intelligence-tool",
+      "tags": [
+        "business-intelligence",
+        "analytics"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "data-studio",
+      "name": "Google Data Studio",
+      "category": "business-intelligence-tool",
+      "tags": [
+        "business-intelligence",
+        "analytics",
+        "marketing-analytics"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "sap",
+      "name": "SAP",
+      "category": "enterprise-platform",
+      "tags": [
+        "data-engineering",
+        "enterprise-integration"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure",
+      "category": "cloud-platform",
+      "tags": [
+        "cloud",
+        "data-engineering",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV",
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "azure-data-factory",
+      "name": "Azure Data Factory",
+      "category": "cloud-data-service",
+      "tags": [
+        "cloud",
+        "data-engineering",
+        "etl"
+      ],
+      "evidence": [
+        "CV",
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks",
+      "category": "data-platform",
+      "tags": [
+        "cloud",
+        "data-engineering",
+        "big-data"
+      ],
+      "evidence": [
+        "CV",
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "microsoft-fabric",
+      "name": "Microsoft Fabric",
+      "category": "data-platform",
+      "tags": [
+        "cloud",
+        "data-engineering",
+        "data-architecture",
+        "business-intelligence"
+      ],
+      "evidence": [
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "delta-lake",
+      "name": "Delta Lake",
+      "category": "data-storage-format",
+      "tags": [
+        "data-engineering",
+        "big-data",
+        "data-architecture"
+      ],
+      "evidence": [
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "bigquery",
+      "name": "Google BigQuery",
+      "category": "cloud-data-warehouse",
+      "tags": [
+        "cloud",
+        "data-engineering",
+        "data-warehouse",
+        "analytics"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "gcp",
+      "name": "Google Cloud Platform (GCP)",
+      "category": "cloud-platform",
+      "tags": [
+        "cloud",
+        "data-engineering",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase",
+      "category": "cloud-platform",
+      "tags": [
+        "cloud",
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "firestore",
+      "name": "Firestore",
+      "category": "nosql-database",
+      "tags": [
+        "cloud",
+        "software-engineering",
+        "database-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "aws",
+      "name": "Amazon Web Services (AWS)",
+      "category": "cloud-platform",
+      "tags": [
+        "cloud",
+        "data-engineering",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "iam",
+      "name": "AWS IAM",
+      "category": "cloud-service",
+      "tags": [
+        "cloud",
+        "security",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "s3",
+      "name": "Amazon S3",
+      "category": "cloud-storage",
+      "tags": [
+        "cloud",
+        "data-engineering",
+        "data-lake"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "aws-lambda",
+      "name": "AWS Lambda",
+      "category": "serverless-compute",
+      "tags": [
+        "cloud",
+        "software-engineering",
+        "data-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "redshift",
+      "name": "Amazon Redshift",
+      "category": "cloud-data-warehouse",
+      "tags": [
+        "cloud",
+        "data-engineering",
+        "data-warehouse"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "ibm-cloud",
+      "name": "IBM Cloud",
+      "category": "cloud-platform",
+      "tags": [
+        "cloud",
+        "data-engineering",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "airflow",
+      "name": "Apache Airflow",
+      "category": "workflow-orchestration",
+      "tags": [
+        "data-engineering",
+        "data-pipelines"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "kafka",
+      "name": "Apache Kafka",
+      "category": "event-streaming",
+      "tags": [
+        "data-engineering",
+        "big-data",
+        "system-integration"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "openshift",
+      "name": "OpenShift",
+      "category": "container-platform",
+      "tags": [
+        "cloud",
+        "devops",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "containerization",
+      "tags": [
+        "software-engineering",
+        "devops",
+        "cloud",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "category": "container-orchestration",
+      "tags": [
+        "software-engineering",
+        "devops",
+        "cloud"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "category": "operating-system",
+      "tags": [
+        "devops",
+        "cloud",
+        "system-administration"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "windows-server",
+      "name": "Windows Server",
+      "category": "operating-system",
+      "tags": [
+        "system-administration",
+        "database-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "category": "monitoring",
+      "tags": [
+        "observability",
+        "devops",
+        "data-platform"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "splunk",
+      "name": "Splunk",
+      "category": "log-management",
+      "tags": [
+        "observability",
+        "devops",
+        "system-administration"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "postman",
+      "name": "Postman",
+      "category": "api-testing-tool",
+      "tags": [
+        "api-development",
+        "testing",
+        "system-integration"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "scrum",
+      "name": "Scrum",
+      "category": "methodology",
+      "tags": [
+        "agile",
+        "software-engineering",
+        "data-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "cisco-webex",
+      "name": "Cisco Webex Integration",
+      "category": "integration-platform",
+      "tags": [
+        "system-integration",
+        "solution-architecture"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "ml-net",
+      "name": "ML.NET",
+      "category": "machine-learning-framework",
+      "tags": [
+        "artificial-intelligence",
+        "machine-learning"
+      ],
+      "evidence": [
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "programming-language",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "category": "programming-language",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "category": "programming-language",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "category": "programming-language",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "jquery",
+      "name": "jQuery",
+      "category": "frontend-library",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "ionic",
+      "name": "Ionic",
+      "category": "frontend-framework",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "category": "runtime",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "express",
+      "name": "Express.js",
+      "category": "backend-framework",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "entity-framework",
+      "name": "Entity Framework",
+      "category": "orm",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "dotnet-core",
+      "name": ".NET Core",
+      "category": "backend-framework",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "xaml",
+      "name": "XAML",
+      "category": "ui-framework",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "spring-boot",
+      "name": "Spring Boot",
+      "category": "backend-framework",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "swing",
+      "name": "Java Swing",
+      "category": "ui-framework",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "javafx",
+      "name": "JavaFX",
+      "category": "ui-framework",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "category": "mobile-platform",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "laravel",
+      "name": "Laravel",
+      "category": "backend-framework",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "tdd",
+      "name": "Test-Driven Development (TDD)",
+      "category": "methodology",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "Software Testing",
+      "category": "methodology",
+      "tags": [
+        "software-engineering"
+      ],
+      "evidence": [
+        "CV"
+      ]
+    },
+    {
+      "id": "scikit-learn",
+      "name": "scikit-learn",
+      "category": "python-library",
+      "tags": [
+        "data-science",
+        "analytics"
+      ],
+      "evidence": [
+        "CV",
+        "conversation_context"
+      ]
+    },
+    {
+      "id": "jupyter-notebook",
+      "name": "Jupyter Notebook",
+      "category": "development-tool",
+      "tags": [
+        "data-science",
+        "analytics"
+      ],
+      "evidence": [
+        "CV",
+        "conversation_context"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "fabric-data-platform",
+      "name": {
+        "en": "Microsoft Fabric Data Platform and Lakehouse Architecture",
+        "es": "Plataforma de Datos y Arquitectura Lakehouse en Microsoft Fabric",
+        "fr": "Plateforme de données Microsoft Fabric et architecture Lakehouse",
+        "pt": "Plataforma de Dados Microsoft Fabric e Arquitetura Lakehouse"
+      },
+      "domain": "data-platform",
+      "description": {
+        "en": "Design and implementation discussions for a layered data platform using RAW, STG, and DWH layers, notebooks, Spark, Parquet, Delta Lake, reusable libraries, and dbt-oriented orchestration.",
+        "es": "Diseño e implementación de una plataforma de datos por capas RAW, STG y DWH, utilizando notebooks, Spark, Parquet, Delta Lake, bibliotecas reutilizables y una estrategia de orquestación orientada a dbt.",
+        "fr": "Discussions de conception et de mise en œuvre d’une plateforme de données en couches RAW, STG et DWH, utilisant des notebooks, Spark, Parquet, Delta Lake, des bibliothèques réutilisables et une orchestration orientée dbt.",
+        "pt": "Discussões de projeto e implementação de uma plataforma de dados em camadas RAW, STG e DWH, utilizando notebooks, Spark, Parquet, Delta Lake, bibliotecas reutilizáveis e orquestração orientada a dbt."
+      },
+      "technologies": [
+        "Microsoft Fabric",
+        "Spark",
+        "PySpark",
+        "Parquet",
+        "Delta Lake",
+        "Python",
+        "SQL",
+        "dbt",
+        "Azure"
+      ],
+      "tags": [
+        "data-engineering",
+        "data-architecture",
+        "cloud",
+        "data-warehouse"
+      ],
+      "context_details": [
+        "Raw-to-staging-to-DWH architecture.",
+        "Notebook and library refactoring.",
+        "Data lineage and table-mapping documentation.",
+        "QA execution logging and validation.",
+        "Local development of Fabric notebooks through VS Code was explored."
+      ],
+      "confidence": "conversation_context",
+      "project_type": "empresarial",
+      "lifecycle_status": "not_confirmed",
+      "evidence_level": "conversation_context",
+      "publication_status": "approved",
+      "profile_ids": [
+        "cloud-data-engineer",
+        "data-architect",
+        "data-engineer",
+        "data-warehouse-engineer",
+        "database-engineer",
+        "software-engineer",
+        "solution-architect"
+      ],
+      "repository": {
+        "url": null,
+        "verified": false
+      },
+      "display_approval_note": "Approved by user for profile display; evidence_level remains unchanged and must not be represented as independently verified."
+    },
+    {
+      "id": "call-qa-platform",
+      "name": {
+        "en": "3CX Call Operations and QA Analytics Platform",
+        "es": "Plataforma de Operaciones de Llamadas y Analítica QA 3CX",
+        "fr": "Plateforme d’opérations téléphoniques 3CX et d’analytique qualité (QA)",
+        "pt": "Plataforma de Operações de Chamadas 3CX e Análise de Qualidade (QA)"
+      },
+      "domain": "telecom-analytics",
+      "description": {
+        "en": "Data engineering and analytics work for 3CX call operations, recordings, transcription coverage, quality assurance, dimensional modeling, and AI-assisted call evaluation.",
+        "es": "Trabajo de ingeniería de datos y analítica para operaciones de llamadas 3CX, grabaciones, cobertura de transcripciones, aseguramiento de calidad, modelado dimensional y evaluación de llamadas asistida por IA.",
+        "fr": "Travaux d’ingénierie et d’analyse des données liés aux opérations téléphoniques 3CX, aux enregistrements, à la couverture des transcriptions, à l’assurance qualité, à la modélisation dimensionnelle et à l’évaluation des appels assistée par l’IA.",
+        "pt": "Trabalho de engenharia e análise de dados para operações de chamadas 3CX, gravações, cobertura de transcrições, garantia da qualidade, modelagem dimensional e avaliação de chamadas com apoio de IA."
+      },
+      "technologies": [
+        "3CX",
+        "Python",
+        "PySpark",
+        "Microsoft Fabric",
+        "SQL",
+        "Power BI",
+        "DAX",
+        "Delta Lake",
+        "AI evaluation"
+      ],
+      "tags": [
+        "data-engineering",
+        "data-warehouse",
+        "business-intelligence",
+        "data-quality",
+        "artificial-intelligence"
+      ],
+      "context_details": [
+        "Source data includes zipped CSV files in S3 and 3CX CDR/recording data.",
+        "RAW, STG, and DWH layers are recreated during processing; do not assume RAW or STG retains rows between runs.",
+        "Documented staging entities include call facts, call legs, call summaries, recording facts, transcription coverage, QA agents, and QA weeks.",
+        "A FACT_RECORDING repair was validated with 1,844 rows and 1,844 distinct URLs in the December 2026 work context.",
+        "Weekly reporting uses Monday-to-Sunday weeks.",
+        "AI evaluation batch identifiers must be unique; daily execution requires a batch-number strategy that avoids collisions.",
+        "Power BI semantic model and DAX measure maintenance are part of the work."
+      ],
+      "confidence": "conversation_context",
+      "project_type": "empresarial",
+      "lifecycle_status": "not_confirmed",
+      "evidence_level": "conversation_context",
+      "publication_status": "approved",
+      "profile_ids": [
+        "ai-data-engineer",
+        "ai-ml-engineer",
+        "bi-analytics-engineer",
+        "data-architect",
+        "data-engineer",
+        "data-quality-engineer",
+        "data-warehouse-engineer",
+        "database-engineer",
+        "software-engineer",
+        "solution-architect"
+      ],
+      "repository": {
+        "url": null,
+        "verified": false
+      },
+      "display_approval_note": "Approved by user for profile display; evidence_level remains unchanged and must not be represented as independently verified."
+    },
+    {
+      "id": "pipedrive-deals-dwh",
+      "name": {
+        "en": "Pipedrive Deals Data Warehouse",
+        "es": "Data Warehouse de Deals de Pipedrive",
+        "fr": "Entrepôt de données des opportunités Pipedrive",
+        "pt": "Data Warehouse de Negócios do Pipedrive"
+      },
+      "domain": "crm-analytics",
+      "description": {
+        "en": "CRM data integration from Pipedrive into RAW and STG structures, including deal fact processing and dimension generation.",
+        "es": "Integración de datos CRM desde Pipedrive hacia estructuras RAW y STG, incluyendo procesamiento de hechos de deals y generación de dimensiones.",
+        "fr": "Intégration des données CRM de Pipedrive dans les structures RAW et STG, comprenant le traitement de la table de faits des opportunités et la génération des dimensions.",
+        "pt": "Integração de dados de CRM do Pipedrive em estruturas RAW e STG, incluindo o processamento da tabela fato de negócios e a geração de dimensões."
+      },
+      "technologies": [
+        "Pipedrive API",
+        "Python",
+        "Microsoft Fabric",
+        "Spark",
+        "SQL",
+        "Delta Lake"
+      ],
+      "tags": [
+        "data-engineering",
+        "data-warehouse",
+        "api-integration",
+        "crm"
+      ],
+      "context_details": [
+        "A RAW-to-STG Pipedrive run was reported successful.",
+        "The reported deal fact contained 17,395 rows after 95 duplicates were removed.",
+        "Six dimensions were reported written.",
+        "The user later reported that other expected staging tables had not been created."
+      ],
+      "confidence": "conversation_context",
+      "project_type": "empresarial",
+      "lifecycle_status": "not_confirmed",
+      "evidence_level": "conversation_context",
+      "publication_status": "approved",
+      "profile_ids": [
+        "data-architect",
+        "data-engineer",
+        "data-warehouse-engineer",
+        "database-engineer"
+      ],
+      "repository": {
+        "url": null,
+        "verified": false
+      },
+      "display_approval_note": "Approved by user for profile display; evidence_level remains unchanged and must not be represented as independently verified."
+    },
+    {
+      "id": "ga4-marketing-operations",
+      "name": {
+        "en": "GA4 Multi-Marina Marketing Operations",
+        "es": "Operaciones de Marketing GA4 Multi-Marina",
+        "fr": "Opérations marketing multi-marinas avec GA4",
+        "pt": "Operações de Marketing Multi-Marina com GA4"
+      },
+      "domain": "marketing-analytics",
+      "description": {
+        "en": "A multi-property Google Analytics 4 extraction and transformation proof of concept for marina marketing operations.",
+        "es": "Prueba de concepto de extracción y transformación multi-propiedad de Google Analytics 4 para operaciones de marketing de marinas.",
+        "fr": "Preuve de concept d’extraction et de transformation de données provenant de plusieurs propriétés Google Analytics 4 pour les opérations marketing de marinas.",
+        "pt": "Prova de conceito para extração e transformação de dados de várias propriedades do Google Analytics 4 para operações de marketing de marinas."
+      },
+      "technologies": [
+        "Google Analytics 4",
+        "Python",
+        "Microsoft Fabric",
+        "Spark",
+        "SQL",
+        "Power BI"
+      ],
+      "tags": [
+        "data-engineering",
+        "marketing-analytics",
+        "api-integration",
+        "business-intelligence"
+      ],
+      "context_details": [
+        "Reads a GA4 properties list and filters enabled properties.",
+        "The STG mapping table name selected was ref_marina_mapping.",
+        "Notebook names discussed: NB_EXTRACT_GA4, NB_STG_MARKETING_OPERATIONS, NB_DWH_MARKETING_OPERATION, and NB_EXTRACT_GA4_HIST.",
+        "Execution logging was planned for dwh_qa_ops.qa_executions."
+      ],
+      "confidence": "conversation_context",
+      "project_type": "empresarial",
+      "lifecycle_status": "not_confirmed",
+      "evidence_level": "conversation_context",
+      "publication_status": "approved",
+      "profile_ids": [
+        "bi-analytics-engineer",
+        "cloud-data-engineer",
+        "data-engineer",
+        "solution-architect"
+      ],
+      "repository": {
+        "url": null,
+        "verified": false
+      },
+      "display_approval_note": "Approved by user for profile display; evidence_level remains unchanged and must not be represented as independently verified."
+    },
+    {
+      "id": "gbp-data-ingestion",
+      "name": {
+        "en": "Google Business Profile Data Ingestion",
+        "es": "Ingesta de Datos de Google Business Profile",
+        "fr": "Ingestion de données Google Business Profile",
+        "pt": "Ingestão de Dados do Google Business Profile"
+      },
+      "domain": "marketing-analytics",
+      "description": {
+        "en": "Python-based Google Business Profile API extraction and ingestion into a RAW_GBP data layer.",
+        "es": "Extracción mediante Python de la API de Google Business Profile e ingesta hacia una capa de datos RAW_GBP.",
+        "fr": "Extraction de données via l’API Google Business Profile avec Python et ingestion dans une couche de données RAW_GBP.",
+        "pt": "Extração de dados da API do Google Business Profile com Python e ingestão em uma camada de dados RAW_GBP."
+      },
+      "technologies": [
+        "Google Business Profile API",
+        "Python",
+        "google-api-python-client",
+        "OAuth 2.0",
+        "Microsoft Fabric",
+        "Spark"
+      ],
+      "tags": [
+        "data-engineering",
+        "api-integration",
+        "cloud",
+        "marketing-analytics"
+      ],
+      "context_details": [
+        "OAuth refresh-token authentication was implemented and later failed with invalid_grant.",
+        "The token must be generated using the same OAuth client ID and secret configured in the execution environment.",
+        "A Google API quota-per-minute error was encountered and requires rate limiting/backoff."
+      ],
+      "confidence": "conversation_context",
+      "project_type": "empresarial",
+      "lifecycle_status": "not_confirmed",
+      "evidence_level": "conversation_context",
+      "publication_status": "approved",
+      "profile_ids": [
+        "backend-engineer",
+        "cloud-data-engineer",
+        "data-engineer",
+        "software-engineer",
+        "solution-architect"
+      ],
+      "repository": {
+        "url": null,
+        "verified": false
+      },
+      "display_approval_note": "Approved by user for profile display; evidence_level remains unchanged and must not be represented as independently verified."
+    },
+    {
+      "id": "paycor-hr-ingestion",
+      "name": {
+        "en": "Paycor HR Data Ingestion",
+        "es": "Ingesta de Datos HR de Paycor",
+        "fr": "Ingestion de données RH Paycor",
+        "pt": "Ingestão de Dados de RH do Paycor"
+      },
+      "domain": "hr-analytics",
+      "description": {
+        "en": "API extraction and ingestion planning for Paycor data into a RAW_PAYCOR layer.",
+        "es": "Planificación de extracción mediante API e ingesta de datos Paycor hacia una capa RAW_PAYCOR.",
+        "fr": "Planification de l’extraction via API et de l’ingestion des données Paycor dans une couche RAW_PAYCOR.",
+        "pt": "Planejamento da extração via API e da ingestão de dados do Paycor em uma camada RAW_PAYCOR."
+      },
+      "technologies": [
+        "Paycor API",
+        "Python",
+        "Microsoft Fabric",
+        "Parquet",
+        "Spark"
+      ],
+      "tags": [
+        "data-engineering",
+        "api-integration",
+        "hr-analytics"
+      ],
+      "confidence": "conversation_context",
+      "project_type": "empresarial",
+      "lifecycle_status": "planned",
+      "evidence_level": "conversation_context",
+      "publication_status": "approved",
+      "profile_ids": [
+        "cloud-data-engineer",
+        "data-architect",
+        "data-engineer",
+        "data-warehouse-engineer",
+        "database-engineer",
+        "solution-architect"
+      ],
+      "repository": {
+        "url": null,
+        "verified": false
+      },
+      "display_approval_note": "Approved by user for profile display; evidence_level remains unchanged and must not be represented as independently verified."
+    },
+    {
+      "id": "toast-restaurant-operations",
+      "name": {
+        "en": "Toast Restaurant Operations Data Platform",
+        "es": "Plataforma de Datos de Operaciones de Restaurantes Toast",
+        "fr": "Plateforme de données des opérations de restauration Toast",
+        "pt": "Plataforma de Dados para Operações de Restaurantes Toast"
+      },
+      "domain": "restaurant-operations",
+      "description": {
+        "en": "Data ingestion and transformation planning for Toast restaurant operations data.",
+        "es": "Planificación de ingesta y transformación de datos de operaciones de restaurantes desde Toast.",
+        "fr": "Planification de l’ingestion et de la transformation des données opérationnelles des restaurants provenant de Toast.",
+        "pt": "Planejamento da ingestão e transformação de dados operacionais de restaurantes provenientes do Toast."
+      },
+      "technologies": [
+        "Toast API",
+        "Python",
+        "Microsoft Fabric",
+        "Spark",
+        "Parquet",
+        "Delta Lake"
+      ],
+      "tags": [
+        "data-engineering",
+        "api-integration",
+        "data-warehouse"
+      ],
+      "confidence": "conversation_context",
+      "project_type": "empresarial",
+      "lifecycle_status": "planned",
+      "evidence_level": "conversation_context",
+      "publication_status": "approved",
+      "profile_ids": [
+        "cloud-data-engineer",
+        "data-architect",
+        "data-engineer",
+        "data-warehouse-engineer",
+        "database-engineer",
+        "solution-architect"
+      ],
+      "repository": {
+        "url": null,
+        "verified": false
+      },
+      "display_approval_note": "Approved by user for profile display; evidence_level remains unchanged and must not be represented as independently verified."
+    },
+    {
+      "id": "molo-marina-operations",
+      "name": {
+        "en": "MOLO Marina Operations Data Platform",
+        "es": "Plataforma de Datos de Operaciones de Marinas MOLO",
+        "fr": "Plateforme de données des opérations de marinas MOLO",
+        "pt": "Plataforma de Dados para Operações de Marinas MOLO"
+      },
+      "domain": "marina-operations",
+      "description": {
+        "en": "Marina operations data integration and warehouse design, including source ownership and dimensional modeling decisions.",
+        "es": "Integración de datos de operaciones de marinas y diseño de warehouse, incluyendo decisiones sobre propiedad de fuentes y modelado dimensional.",
+        "fr": "Intégration des données opérationnelles des marinas et conception de l’entrepôt de données, y compris les décisions relatives à la propriété des sources et à la modélisation dimensionnelle.",
+        "pt": "Integração de dados operacionais de marinas e projeto do data warehouse, incluindo decisões sobre a propriedade das fontes e a modelagem dimensional."
+      },
+      "technologies": [
+        "MOLO",
+        "Python",
+        "Microsoft Fabric",
+        "Spark",
+        "SQL"
+      ],
+      "tags": [
+        "data-engineering",
+        "data-architecture",
+        "data-warehouse"
+      ],
+      "context_details": [
+        "A dedicated DIM_MARINA_ENTITY was selected rather than a generic DIM_ENTITY.",
+        "DWH_OPERATIONS.MARINA_OPERATIONS.DIM_MARINA was identified as externally owned by the MOLO library."
+      ],
+      "confidence": "conversation_context",
+      "project_type": "empresarial",
+      "lifecycle_status": "not_confirmed",
+      "evidence_level": "conversation_context",
+      "publication_status": "approved",
+      "profile_ids": [
+        "data-architect",
+        "data-engineer",
+        "data-warehouse-engineer",
+        "solution-architect"
+      ],
+      "repository": {
+        "url": null,
+        "verified": false
+      },
+      "display_approval_note": "Approved by user for profile display; evidence_level remains unchanged and must not be represented as independently verified."
+    },
+    {
+      "id": "thesis-guabancexio",
+      "name": {
+        "en": "GUABANCEXIO Atmospheric Threat Prediction System",
+        "es": "Sistema de Predicción para la Prevención de Amenazas Atmosféricas (GUABANCEXIO)",
+        "fr": "Système de prédiction des menaces atmosphériques GUABANCEXIO",
+        "pt": "Sistema de Predição de Ameaças Atmosféricas GUABANCEXIO"
+      },
+      "domain": "climate-informatics",
+      "description": {
+        "en": "Thesis concept focused on atmospheric threat prediction and prevention, with emphasis on the Dominican Republic.",
+        "es": "Concepto de tesis enfocado en la predicción y prevención de amenazas atmosféricas, con énfasis en la República Dominicana.",
+        "fr": "Concept de mémoire axé sur la prédiction et la prévention des menaces atmosphériques, avec un accent particulier sur la République dominicaine.",
+        "pt": "Conceito de trabalho acadêmico voltado à previsão e prevenção de ameaças atmosféricas, com foco na República Dominicana."
+      },
+      "technologies": [
+        "Python",
+        "Data Science",
+        "Machine Learning",
+        "Climate Data"
+      ],
+      "tags": [
+        "data-science",
+        "machine-learning",
+        "climate-informatics",
+        "research"
+      ],
+      "confidence": "conversation_context",
+      "note": "Research/thesis direction; do not present as a completed deployed product unless confirmed.",
+      "project_type": "personal",
+      "lifecycle_status": "not_confirmed",
+      "evidence_level": "conversation_context",
+      "publication_status": "approved",
+      "profile_ids": [
+        "ai-ml-engineer",
+        "data-scientist"
+      ],
+      "repository": {
+        "url": null,
+        "verified": false
+      },
+      "display_approval_note": "Approved by user for profile display; evidence_level remains unchanged and must not be represented as independently verified."
+    },
+    {
+      "id": "oulad-data-science-etl",
+      "name": {
+        "en": "OULAD Educational Data Analytics — ETL and Predictive Modeling",
+        "es": "Analítica de Datos Educativos OULAD — ETL y Modelado Predictivo",
+        "fr": "Analyse des données éducatives OULAD — ETL et modélisation prédictive",
+        "pt": "Análise de Dados Educacionais OULAD — ETL e Modelagem Preditiva"
+      },
+      "domain": "data-engineering-and-data-science",
+      "description": {
+        "en": "Academic project involving data extraction, transformation, exploratory analysis, and predictive modeling using the Open University Learning Analytics Dataset (OULAD).",
+        "es": "Proyecto académico que comprende extracción, transformación, análisis exploratorio y modelado predictivo utilizando el conjunto de datos Open University Learning Analytics Dataset (OULAD).",
+        "fr": "Projet académique comprenant l’extraction, la transformation, l’analyse exploratoire et la modélisation prédictive à partir du jeu de données Open University Learning Analytics Dataset (OULAD).",
+        "pt": "Projeto acadêmico que envolve extração, transformação, análise exploratória e modelagem preditiva utilizando o conjunto de dados Open University Learning Analytics Dataset (OULAD)."
+      },
+      "technologies": [
+        "Python 3.12+",
+        "Jupyter Notebook",
+        "PostgreSQL 14+",
+        "PL/pgSQL",
+        "Pandas",
+        "SQLAlchemy",
+        "scikit-learn",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn",
+        "psycopg2",
+        "openpyxl"
+      ],
+      "tags": [
+        "data-engineering",
+        "etl",
+        "data-science",
+        "machine-learning",
+        "education-analytics",
+        "predictive-modeling"
+      ],
+      "context_details": [
+        "The repository README identifies this as the final project for the Data Science I course in the Master’s program in Data Science and Artificial Intelligence.",
+        "The documented ETL reads CSV and Excel sources, performs cleaning and transformation, and loads data into PostgreSQL.",
+        "The documented modeling workflow includes feature engineering, regression to predict grades, and binary classification to predict student dropout.",
+        "The repository structure includes ETL, reporting, SQL scripts, result exports, and a primary Jupyter notebook.",
+        "The README describes automated CSV reports and a user interface for presenting results; implementation details and model metrics have not yet been independently audited."
+      ],
+      "confidence": "documented",
+      "repository_url": "https://github.com/michaelventura01/Proyecto_final_ciencia_de_Datos_I",
+      "source_id": "github-project-final-oulad",
+      "source_type": "github_readme",
+      "publication_status": "approved",
+      "project_type": "personal",
+      "lifecycle_status": "not_confirmed",
+      "evidence_level": "documented",
+      "profile_ids": [
+        "ai-ml-engineer",
+        "data-engineer",
+        "data-scientist"
+      ],
+      "repository": {
+        "url": "https://github.com/michaelventura01/Proyecto_final_ciencia_de_Datos_I",
+        "verified": true
+      }
+    }
+  ],
+  "professional_context": {
+    "domains": [
+      "Enterprise software and systems integration",
+      "Data engineering and data warehousing",
+      "Business intelligence and analytics",
+      "Telecommunications and call operations analytics",
+      "CRM data integration",
+      "Restaurant and marina operations data",
+      "HR data integration",
+      "Marketing analytics",
+      "Data quality and QA",
+      "AI-assisted evaluation",
+      "Climate informatics and atmospheric prediction research"
+    ],
+    "architecture_preferences_and_decisions": [
+      "Prefers a layered raw -> staging -> DWH data architecture.",
+      "Has expressed preference for dbt jobs over introducing Airflow for the transformation workflow.",
+      "Wants reusable library logic in Microsoft Fabric.",
+      "Wants lineage documentation between RAW, STG, DWH, and Power BI semantic models.",
+      "Uses centralized mapping/configuration files as authoritative sources when designated.",
+      "For the 3CX pipeline, the 3CX Mapping.xlsx file was designated authoritative in the relevant project context.",
+      "Wants QA execution logs and operational observability integrated into the data platform."
+    ],
+    "known_data_platform_patterns": [
+      "API extraction into RAW schemas",
+      "Parquet landing and Delta Lake tables",
+      "Spark/PySpark transformations",
+      "STG validation and deduplication",
+      "Dimensional DWH models",
+      "Power BI Direct Lake semantic models",
+      "Execution logging and QA dashboards"
+    ],
+    "technical_environment_context": {
+      "operating_system": "Ubuntu 24.04.4 LTS",
+      "hardware_context": [
+        "Dell OptiPlex 7060 with 32 GB RAM",
+        "Dell OptiPlex 7090 with 64 GB RAM"
+      ],
+      "development_tools": [
+        "Docker",
+        "Docker Compose",
+        "VS Code",
+        "Python 3.12",
+        "Brave"
+      ],
+      "versions_mentioned": {
+        "spark": "3.5.5.5.4.20261106.1",
+        "docker_compose": "5.1.4"
+      },
+      "confidence": "conversation_context_as_of_nov_2026"
+    },
+    "career_positioning_notes": [
+      "The three strongest CV tracks are Solutions Architect, Data Engineer, and Software Engineer.",
+      "Data Architect, Data Warehouse Engineer, BI/Analytics Engineer, Backend Engineer, Full Stack Engineer, Data Quality Engineer, Cloud Data Engineer, and Database Engineer are reasonable targeted specializations.",
+      "Data Scientist and AI/ML Engineer should remain emerging profiles until applied projects, responsibilities, and measurable outcomes are documented.",
+      "AI Data Engineer is a potential hybrid specialization rather than a confirmed historical job title."
+    ],
+    "career_timeline_note": "SIG GROUP: 2021-02 to 2025-06, four concurrent roles under one employment relationship. ORIONTEK employed the user and Aspire Software was its client (2021-09 to 2023-09). LIDAX CONSULTING: 2020-06 to 2020-12. Universidad Autónoma de Santo Domingo: AI Model Analyst contract, 2020-05 to 2020-11."
+  },
+  "tag_catalog": [
+    "solution-architecture",
+    "enterprise-architecture",
+    "data-architecture",
+    "software-engineering",
+    "data-engineering",
+    "data-warehouse",
+    "data-modeling",
+    "dimensional-modeling",
+    "etl",
+    "elt",
+    "data-pipelines",
+    "data-integration",
+    "system-integration",
+    "api-architecture",
+    "api-development",
+    "microservices",
+    "backend",
+    "frontend",
+    "full-stack",
+    "business-intelligence",
+    "analytics",
+    "analytics-engineering",
+    "semantic-models",
+    "dax",
+    "data-quality",
+    "data-validation",
+    "testing",
+    "incident-analysis",
+    "database-engineering",
+    "database-optimization",
+    "sql",
+    "nosql",
+    "big-data",
+    "cloud",
+    "azure",
+    "aws",
+    "gcp",
+    "devops",
+    "observability",
+    "artificial-intelligence",
+    "machine-learning",
+    "model-evaluation",
+    "data-science",
+    "marketing-analytics",
+    "crm",
+    "hr-analytics",
+    "telecom-analytics",
+    "restaurant-operations",
+    "marina-operations",
+    "climate-informatics",
+    "research",
+    "technical-training"
+  ],
+  "source_register": [
+    {
+      "id": "cv-data-engineer-2026-12",
+      "name": "DATA ENGINEER- MICHAEL VENTURA(6).pdf",
+      "source_type": "resume",
+      "scope": "Contact details, professional summary, SIG GROUP and FL BETANCES experience, technical skills, courses, and education.",
+      "confidence": "primary_document_source"
+    },
+    {
+      "id": "conversation-project-context",
+      "name": "Prior ChatGPT project discussions through 2026-12-10",
+      "source_type": "conversation_context",
+      "scope": "Microsoft Fabric, 3CX Call QA, Pipedrive, GA4, Google Business Profile, Paycor, Toast, MOLO, thesis, tools, preferences, and technical environment.",
+      "confidence": "conversation_context_not_a_resume_verification"
+    },
+    {
+      "id": "cv-software-engineer-2026-12-10",
+      "name": "CV SOFTWARE ENGINEER - MICHAEL VENTURA.pdf",
+      "source_type": "resume",
+      "scope": "Professional summary, SIG GROUP roles and dates as presented in this version, ORIONTEK employment/client context, LIDAX experience, skills, courses, and education.",
+      "confidence": "primary_document_source"
+    },
+    {
+      "id": "cv-data-engineer-2026-12-10",
+      "name": "DATA ENGINEER- MICHAEL VENTURA(7).pdf",
+      "source_type": "resume",
+      "scope": "Professional summary, SIG GROUP Solution Architect/Data Engineer/Data Specialist roles and dates, FL BETANCES, skills, courses, and education.",
+      "confidence": "primary_document_source"
+    },
+    {
+      "id": "cv-solution-architect-2026-12-10",
+      "name": "SOLUTION ARCHITECT - MICHAEL VENTURA(2).pdf",
+      "source_type": "resume",
+      "scope": "Professional summary, SIG GROUP Solution Architect/Data Engineer roles and dates, LIDAX, FL BETANCES, skills, courses, and education.",
+      "confidence": "primary_document_source"
+    },
+    {
+      "id": "github-project-final-oulad",
+      "name": "Proyecto_final_ciencia_de_Datos_I — GitHub README",
+      "source_type": "github_repository",
+      "scope": "Project purpose, OULAD dataset, ETL flow, PostgreSQL, predictive modeling objectives, reporting structure, and listed technologies.",
+      "url": "https://github.com/michaelventura01/Proyecto_final_ciencia_de_Datos_I",
+      "confidence": "primary_project_source",
+      "accessed_at": "2026-12-10",
+      "notes": "README reviewed. Notebook implementation, actual model metrics, and generated outputs were not independently re-executed or validated."
+    }
+  ],
+  "verification_backlog": [
+    "Break down the user-reported 4 years of AI-related experience into employers/projects, roles, start/end dates, and responsibilities before publishing the duration claim.",
+    "Populate achievements with evidence-backed outcomes, metrics, scope, attribution, and supporting evidence.",
+    "Review total IT, Data Engineering, and Software Engineering experience-year claims against deduplicated employment relationships.",
+    "Classify tools as professional experience, project exposure, learning, or experimentation before profile-specific publication.",
+    "Add project URLs, repositories, architecture diagrams, and public evidence where available.",
+    "Complete and review French and Portuguese translations; track translation status by content item.",
+    "Add measurable achievements to each role and distinguish individual contribution from team outcomes.",
+    "Review all profile-to-experience associations for relevance and evidence before enabling profile generation.",
+    "Inspect the OULAD project notebook, ETL scripts, SQL schema, and generated outputs to verify implementation details and any model metrics before publishing performance claims."
+  ],
+  "achievements": [],
+  "source_conflicts": [
+    {
+      "id": "sig-group-date-and-role-version-conflict",
+      "topic": "SIG GROUP dates and titles across CV versions",
+      "status": "resolved",
+      "resolution": "User confirmed one employment period from 2021-02 through 2025-06 and four concurrent formal roles: Solution Architect, Data Engineer, Data Specialist, and Senior Solution Developer.",
+      "source_variants": [
+        {
+          "source": "CV SOFTWARE ENGINEER - MICHAEL VENTURA.pdf",
+          "claim": "September 2023 - Current; titles Solution Architect and Senior Solution Developer."
+        },
+        {
+          "source": "DATA ENGINEER- MICHAEL VENTURA(7).pdf",
+          "claim": "February 2021 - June 2025; titles Solution Architect, Data Engineer, and Data Specialist."
+        },
+        {
+          "source": "SOLUTION ARCHITECT - MICHAEL VENTURA(2).pdf",
+          "claim": "February 2021 - June 2025; titles Solution Architect and Data Engineer."
+        }
+      ],
+      "pending": null
+    },
+    {
+      "id": "ai-model-analyst-duration-conflict",
+      "topic": "AI Model Analyst duration",
+      "status": "partially_resolved",
+      "resolution": "The user corrected the prior two-year CV claim and reported four years of AI-related experience. The confirmed UASD contract remains 2020-05 through 2020-11.",
+      "source_variants": [
+        {
+          "source": "All three CVs",
+          "claim": "Professional summary states 2 years of Artificial Intelligence Model Analyst experience."
+        },
+        {
+          "source": "User confirmation 2026-12-10",
+          "claim": "Contract dates 2020-05 through 2020-11, approximately 7 calendar months."
+        }
+      ],
+      "pending": "Identify the other AI-related roles/projects and their dates to substantiate the four-year total. Do not attribute the full four years to UASD."
+    },
+    {
+      "id": "overlapping-engagements-2020",
+      "topic": "Overlapping professional engagements in 2020",
+      "status": "resolved",
+      "resolution": "User confirmed UASD (2020-05 to 2020-11) and LIDAX (2020-06 to 2020-12) were concurrent. User also confirmed FL BETANCES ended in 2020-06.",
+      "pending": null
+    }
+  ],
+  "achievement_schema": {
+    "id": "unique-kebab-case-id",
+    "experience_id": "id de experiences o null si aplica a un proyecto/perfil general",
+    "project_id": "id de projects o null",
+    "category": "business_impact | technical_delivery | performance | cost_optimization | data_quality | automation | leadership | recognition | certification | research | publication | award | other",
+    "title": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "pt": ""
+    },
+    "context": "problema, necesidad u oportunidad",
+    "action": "responsabilidad y acciones realizadas",
+    "result": "resultado concreto y verificable",
+    "metrics": [
+      {
+        "name": "",
+        "baseline": null,
+        "value": null,
+        "unit": "",
+        "period": "",
+        "measurement_method": ""
+      }
+    ],
+    "scope": {
+      "users_impacted": null,
+      "systems_impacted": null,
+      "records_or_volume": null,
+      "geography": null
+    },
+    "evidence": {
+      "type": "report | dashboard | repository | certificate | letter | email | publication | reference | other",
+      "url": null,
+      "file_or_reference": null
+    },
+    "date": "YYYY-MM or null",
+    "attribution": "individual | team | shared | unknown",
+    "confidence": "documented | conversation_context | needs_verification",
+    "status": "draft | pending_evidence | verified",
+    "notes": "",
+    "business_domain": "Canonical domain tag",
+    "challenge": "Problem or opportunity",
+    "solution_architecture": "Architecture or approach used",
+    "individual_contribution": "Specific individual work",
+    "team_size": "Integer or null",
+    "business_value": "Qualitative value or verified amount",
+    "verification_method": "How outcome was verified",
+    "confidentiality": "public|redacted|confidential",
+    "publication_status": "draft|requires_review|approved_for_publication|rejected",
+    "source_claim_ids": "Array of claim IDs supporting this achievement"
+  },
+  "achievement_collection_guidance": [
+    "Indicar el problema o situación inicial y el contexto del negocio.",
+    "Describir exactamente qué hiciste tú y qué hizo el equipo.",
+    "Cuantificar el resultado antes/después cuando exista: tiempo, costo, volumen, calidad, disponibilidad, errores, ingresos o usuarios.",
+    "Indicar período, alcance y cómo se calculó cada métrica.",
+    "Adjuntar evidencia o referencia verificable, evitando información confidencial.",
+    "Aclarar si el logro fue individual, del equipo o compartido."
+  ],
+  "employment_relationships": [
+    {
+      "id": "employment-sig-group-2021-2025",
+      "employer": "SIG GROUP",
+      "relationship_type": "employment",
+      "start_date": "2021-02",
+      "end_date": "2025-06",
+      "status": "ended",
+      "location": "Santo Domingo, Dominican Republic",
+      "experience_ids": [
+        "sig-solution-architect",
+        "sig-data-engineer",
+        "sig-data-specialist",
+        "sig-senior-solution-developer"
+      ],
+      "client_ids": [],
+      "confirmation_status": "user_confirmed",
+      "notes": "One employment relationship with four concurrent formal roles. Count this period once in total career duration."
+    },
+    {
+      "id": "employment-oriontek-2021-2023",
+      "employer": "ORIONTEK",
+      "relationship_type": "employment",
+      "start_date": "2021-09",
+      "end_date": "2023-09",
+      "status": "ended",
+      "location": "Santo Domingo, Dominican Republic",
+      "experience_ids": [
+        "oriontek-senior-full-stack-developer"
+      ],
+      "client_name": "Aspire Software",
+      "confirmation_status": "user_confirmed",
+      "notes": "ORIONTEK was the employer; Aspire Software was the client."
+    },
+    {
+      "id": "employment-lidax-2020",
+      "employer": "LIDAX CONSULTING",
+      "relationship_type": "employment",
+      "start_date": "2020-06",
+      "end_date": "2020-12",
+      "status": "ended",
+      "location": "Santo Domingo, Dominican Republic",
+      "experience_ids": [
+        "lidax-full-stack-developer"
+      ],
+      "confirmation_status": "user_confirmed",
+      "notes": "User confirmed this engagement overlapped with the UASD contract."
+    },
+    {
+      "id": "employment-fl-betances-2019-2020",
+      "employer": "FL BETANCES",
+      "relationship_type": "employment",
+      "start_date": "2019-09",
+      "end_date": "2020-06",
+      "status": "ended",
+      "location": "Santo Domingo, Dominican Republic",
+      "experience_ids": [
+        "fl-betances-data-quality-analyst"
+      ],
+      "confirmation_status": "user_confirmed",
+      "notes": "End month June 2020 confirmed by user."
+    },
+    {
+      "id": "contract-uasd-ai-2020",
+      "employer": "Universidad Autónoma de Santo Domingo",
+      "relationship_type": "contract",
+      "start_date": "2020-05",
+      "end_date": "2020-11",
+      "status": "ended",
+      "location": "Dominican Republic",
+      "experience_ids": [
+        "uasd-ai-model-analyst-contract"
+      ],
+      "confirmation_status": "user_confirmed",
+      "notes": "User confirmed concurrent with LIDAX. This contract period alone does not substantiate the reported four years of AI experience."
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-ai-experience-cv-2-years",
+      "entity_type": "person",
+      "entity_id": "person",
+      "field": "experience_duration.ai_model_analyst",
+      "value": 2,
+      "unit": "years",
+      "source_ids": [
+        "cv-data-engineer-2026-12"
+      ],
+      "assertion_type": "source_document",
+      "verification_status": "superseded_by_newer_user_report",
+      "publication_status": "do_not_publish",
+      "recorded_at": "2026-12-10",
+      "notes": "Historical CV claim. Retained for audit; superseded by the user-reported four-year duration."
+    },
+    {
+      "id": "claim-ai-experience-user-4-years",
+      "entity_type": "person",
+      "entity_id": "person",
+      "field": "experience_duration.ai_related_work",
+      "value": 4,
+      "unit": "years",
+      "source_ids": [
+        "conversation-project-context"
+      ],
+      "assertion_type": "user_self_report",
+      "verification_status": "user_reported_breakdown_pending",
+      "publication_status": "requires_review",
+      "recorded_at": "2026-12-10",
+      "notes": "User stated: \"ya son 4 anios\" in response to the AI experience duration question. Do not assign these four years exclusively to the UASD 2020 contract. Obtain dates and engagements that make up the four years before using as a precise CV claim."
+    },
+    {
+      "id": "claim-sig-senior-solution-developer-title",
+      "entity_type": "experience",
+      "entity_id": "sig-senior-solution-developer",
+      "field": "title",
+      "value": "Senior Solution Developer",
+      "source_ids": [
+        "cv-software-engineer-2026-12-10"
+      ],
+      "assertion_type": "user_confirmation",
+      "verification_status": "confirmed",
+      "publication_status": "approved_for_publication",
+      "recorded_at": "2026-12-10",
+      "notes": "User confirmed this was an official title."
+    },
+    {
+      "id": "claim-2020-uasd-lidax-overlap",
+      "entity_type": "employment_relationship",
+      "entity_id": "contract-uasd-ai-2020",
+      "field": "concurrent_with",
+      "value": "employment-lidax-2020",
+      "source_ids": [
+        "conversation-project-context"
+      ],
+      "assertion_type": "user_confirmation",
+      "verification_status": "confirmed",
+      "publication_status": "approved_for_publication",
+      "recorded_at": "2026-12-10",
+      "notes": "User confirmed the UASD contract and LIDAX employment were simultaneous."
+    },
+    {
+      "id": "claim-fl-betances-end-2020-06",
+      "entity_type": "experience",
+      "entity_id": "fl-betances-data-quality-analyst",
+      "field": "end_date",
+      "value": "2020-06",
+      "source_ids": [
+        "cv-data-engineer-2026-12"
+      ],
+      "assertion_type": "user_confirmation",
+      "verification_status": "confirmed",
+      "publication_status": "approved_for_publication",
+      "recorded_at": "2026-12-10",
+      "notes": "User confirmed FL BETANCES ended in June 2020."
+    },
+    {
+      "id": "claim-language-levels-self-reported",
+      "entity_type": "person",
+      "entity_id": "person",
+      "field": "languages.proficiency",
+      "value": "self_reported",
+      "source_ids": [
+        "conversation-project-context"
+      ],
+      "assertion_type": "user_confirmation",
+      "verification_status": "confirmed_self_reported",
+      "publication_status": "approved_for_publication",
+      "recorded_at": "2026-12-10",
+      "notes": "Keep English bilingual, Spanish native, French fluent, Portuguese fluent as self-reported labels; do not map to CEFR without evidence."
+    }
+  ],
+  "competencies": [],
+  "competency_schema": {
+    "id": "stable-id",
+    "name": {
+      "en": "Canonical competency name",
+      "es": null,
+      "fr": null,
+      "pt": null
+    },
+    "category": "architecture|data|software|cloud|analytics|quality|ai_ml|integration|methodology",
+    "proficiency": "beginner|intermediate|advanced|expert|not_assessed",
+    "assessment_basis": "self_reported|documented|demonstrated|inferred",
+    "experience_ids": [],
+    "project_ids": [],
+    "tool_ids": [],
+    "last_used": null,
+    "years_experience": null,
+    "evidence_claim_ids": [],
+    "publication_status": "requires_review"
+  },
+  "generation_rules": {
+    "profile_selection": "Use explicit profile.experience_ids, profile.project_ids, profile.tool_ids, and matching canonical tags. The same existing employment record may be reused across multiple profiles when its documented responsibilities and technologies are relevant. Reuse does not create or alter job titles, dates, duties, employers, or evidence claims.",
+    "chronology": "Sort by start_date descending for CV display; calculate total career duration from unique employment_relationships, not role rows.",
+    "concurrent_roles": "Sort by start_date descending for CV display. Group experience records by employment_id within each profile and render the employer and employment period once, preserving each profile-relevant formal title and its own documented description. Never add concurrent role durations together.",
+    "claims": "Include only claims whose publication_status is approved_for_publication. A user-reported value may still require breakdown or review.",
+    "languages": "Use self_reported_proficiency unless a standardized_level or verified certification exists.",
+    "translations": "Do not silently machine-fill missing translations. Use fallback_language only if explicitly permitted by the consuming application.",
+    "privacy": "Exclude email and phone unless the selected output template requests contact details.",
+    "achievements": "No achievement may be generated from inferred metrics. Use only records with verified/approved status and attributable evidence."
+  },
+  "additional_work_history_mentions_metadata": {
+    "status": "deprecated_legacy",
+    "canonical_source": "experiences",
+    "reason": "ORIONTEK and LIDAX are already represented in experiences; consumers must not count this legacy list as additional employment records.",
+    "remove_in_major_version": "2.0.0"
+  },
+  "translation_metadata": {
+    "fr": {
+      "status": "complete_for_published_sections",
+      "scope": [
+        "person.professional_summary",
+        "profiles.label",
+        "profiles.summary",
+        "experiences.title",
+        "experiences.description",
+        "projects.name",
+        "projects.description",
+        "education.program_localized",
+        "courses_and_certificates.name_localized",
+        "person.languages.name_localized"
+      ],
+      "locale": "fr",
+      "notes": "Published section labels and project/education content are localized. Technical names, company names, dates, and technology names remain unchanged."
+    },
+    "pt": {
+      "status": "complete_for_published_sections",
+      "scope": [
+        "person.professional_summary",
+        "profiles.label",
+        "profiles.summary",
+        "experiences.title",
+        "experiences.description",
+        "projects.name",
+        "projects.description",
+        "education.program_localized",
+        "courses_and_certificates.name_localized",
+        "person.languages.name_localized"
+      ],
+      "locale": "pt",
+      "notes": "Published section labels and project/education content are localized. Technical names, company names, dates, and technology names remain unchanged."
+    },
+    "en": {
+      "locale": "en",
+      "status": "complete_for_published_sections",
+      "notes": "Published section labels and project/education content are localized. Technical names, company names, dates, and technology names remain unchanged."
+    },
+    "es": {
+      "locale": "es",
+      "status": "complete_for_linked_content",
+      "notes": "Se completaron las traducciones españolas de los cursos del catálogo. Se conservan nombres propios, marcas, tecnologías, siglas, empresas y fechas.",
+      "scope": [
+        "person.headline",
+        "person.professional_summary",
+        "person.location",
+        "profiles.label",
+        "profiles.summary",
+        "experiences.title",
+        "experiences.description",
+        "projects.name",
+        "projects.description",
+        "education.program_localized",
+        "courses_and_certificates.name_localized",
+        "person.languages.name_localized"
+      ]
+    }
+  },
+  "data_version": "1.1.13",
+  "github_repositories": [
+    {
+      "id": "1424456736",
+      "name": "ABEL-ASISTENTE_GUIA_SERVICIOS_ACADEMICOS",
+      "url": "https://github.com/michaelventura01/ABEL-ASISTENTE_GUIA_SERVICIOS_ACADEMICOS",
+      "description": "ASISTENTE DE SERVICIOS ACADEMICOS, GUIA DE ACTIVIDADES ORIENTADO A ACADEMIAS",
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-10-29T20:14:25Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "683275184",
+      "name": "agfzb-CloudAppDevelopment_Capstone",
+      "url": "https://github.com/michaelventura01/agfzb-CloudAppDevelopment_Capstone",
+      "description": null,
+      "language": "JavaScript",
+      "fork": true,
+      "archived": false,
+      "updated_at": "2023-08-27T00:56:49Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "1072954536",
+      "name": "Analisis_Cancer_De_Mama_SVM",
+      "url": "https://github.com/michaelventura01/Analisis_Cancer_De_Mama_SVM",
+      "description": "Aplicar PCA, t-SNE y Projection al Datasets OULAD, es decir, buscar multiples tecnicas para elegir las variables ideales para el entranamiento. Recordar que el target es: scale y final_result",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-08-31T00:46:24Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1096758604",
+      "name": "analisis_dataset_salud",
+      "url": "https://github.com/michaelventura01/analisis_dataset_salud",
+      "description": "analisis imágenes de rayos X de tórax para entrenar un modelo de clasificación binaria que distingue entre imágenes normales",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-08-23T13:32:46Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "814891682",
+      "name": "automobile-sales",
+      "url": "https://github.com/michaelventura01/automobile-sales",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2024-06-13T23:49:49Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "852019949",
+      "name": "AVOCADO",
+      "url": "https://github.com/michaelventura01/AVOCADO",
+      "description": "Dataset of avocado for answering questions",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-03-08T18:31:20Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "672112239",
+      "name": "Back-End-Development-Pictures",
+      "url": "https://github.com/michaelventura01/Back-End-Development-Pictures",
+      "description": null,
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2023-07-29T01:05:16Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "331780812",
+      "name": "caribechallenge",
+      "url": "https://github.com/michaelventura01/caribechallenge",
+      "description": null,
+      "language": null,
+      "fork": false,
+      "archived": false,
+      "updated_at": "2021-01-21T23:18:27Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1351052394",
+      "name": "CASO_CONTRUCTORA_HORIZONTE",
+      "url": "https://github.com/michaelventura01/CASO_CONTRUCTORA_HORIZONTE",
+      "description": "Predicción de días restantes por frente de trabajo",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-08-30T03:22:17Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1083662238",
+      "name": "Chat-bot-Sentiment-BERT",
+      "url": "https://github.com/michaelventura01/Chat-bot-Sentiment-BERT",
+      "description": "USO DE CHATBOT USANDO BERT PARA PREDICCION DE SENTIMIENTO",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2025-10-26T13:38:12Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1083667235",
+      "name": "CNN_SPORT_LAB",
+      "url": "https://github.com/michaelventura01/CNN_SPORT_LAB",
+      "description": "LAB to show the sport prediction pictures",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-08-02T02:59:49Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main",
+      "linkedin_posts": [
+        {
+          "language": "en",
+          "title": "Sports Image Classification with CNN in TensorFlow",
+          "url": "https://www.linkedin.com/posts/michael-ventura-843550108_artificialintelligence-machinelearning-activity-7489878415148302336-OKlw"
+        }
+      ]
+    },
+    {
+      "id": "663136244",
+      "name": "courseApp",
+      "url": "https://github.com/michaelventura01/courseApp",
+      "description": "app for courses",
+      "language": null,
+      "fork": false,
+      "archived": false,
+      "updated_at": "2023-07-06T16:21:28Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "405196857",
+      "name": "customerCompany",
+      "url": "https://github.com/michaelventura01/customerCompany",
+      "description": null,
+      "language": "C#",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2021-09-10T19:54:01Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "developer"
+    },
+    {
+      "id": "806861462",
+      "name": "DataExtractionVisualization",
+      "url": "https://github.com/michaelventura01/DataExtractionVisualization",
+      "description": "Extracting and Visualizing Stock Data",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2024-05-28T03:51:57Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1368412996",
+      "name": "DATA_CONVERSION",
+      "url": "https://github.com/michaelventura01/DATA_CONVERSION",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-09-13T13:37:14Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "695705314",
+      "name": "devops-capstone-project",
+      "url": "https://github.com/michaelventura01/devops-capstone-project",
+      "description": null,
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2023-09-24T00:39:51Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "106618724",
+      "name": "DIRECTIONGESTOR",
+      "url": "https://github.com/michaelventura01/DIRECTIONGESTOR",
+      "description": "an school aplication",
+      "language": "C#",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2021-02-21T17:04:06Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "227019353",
+      "name": "DIRECTIONGESTOR_web",
+      "url": "https://github.com/michaelventura01/DIRECTIONGESTOR_web",
+      "description": null,
+      "language": "TypeScript",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-07-01T05:18:49Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "316612716",
+      "name": "DIRECTION_GESTOR_WEB",
+      "url": "https://github.com/michaelventura01/DIRECTION_GESTOR_WEB",
+      "description": null,
+      "language": "C#",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-11-27T23:32:51Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "274570636",
+      "name": "DoctorBook",
+      "url": "https://github.com/michaelventura01/DoctorBook",
+      "description": null,
+      "language": null,
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-06-24T03:59:11Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "1181990902",
+      "name": "El-mapa-incompleto-de-los-vertederos",
+      "url": "https://github.com/michaelventura01/El-mapa-incompleto-de-los-vertederos",
+      "description": "El Ayuntamiento Municipal de Santiago de los Caballeros está evaluando su sistema de gestión de residuos sólidos urbanos. ",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-03-15T14:48:23Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "681667548",
+      "name": "expressBookReviews",
+      "url": "https://github.com/michaelventura01/expressBookReviews",
+      "description": null,
+      "language": "JavaScript",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2023-08-22T13:57:08Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "663645319",
+      "name": "final_project_template",
+      "url": "https://github.com/michaelventura01/final_project_template",
+      "description": "app for showing exam template",
+      "language": null,
+      "fork": false,
+      "archived": false,
+      "updated_at": "2023-07-07T19:28:56Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "663732836",
+      "name": "final_template_exam_app",
+      "url": "https://github.com/michaelventura01/final_template_exam_app",
+      "description": "django app for users, courses and exams management",
+      "language": "JavaScript",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2023-07-08T01:32:32Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "273382032",
+      "name": "fondeurApp",
+      "url": "https://github.com/michaelventura01/fondeurApp",
+      "description": "app developed in ionic and angular framework using firebase as backend",
+      "language": "TypeScript",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-07-24T03:01:19Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "1176190272",
+      "name": "FRAUDE_QUE_APRENDE",
+      "url": "https://github.com/michaelventura01/FRAUDE_QUE_APRENDE",
+      "description": "RETO DE FRAUDE DEL BANCO AGRICOLA",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-03-08T18:33:18Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "291856398",
+      "name": "funjofaPage",
+      "url": "https://github.com/michaelventura01/funjofaPage",
+      "description": null,
+      "language": null,
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-09-01T00:36:05Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "660659986",
+      "name": "github-final-project",
+      "url": "https://github.com/michaelventura01/github-final-project",
+      "description": "project related with the git and git hub coursera course",
+      "language": "Shell",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2023-06-30T14:21:19Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1126351627",
+      "name": "Governance_Data_Architecture",
+      "url": "https://github.com/michaelventura01/Governance_Data_Architecture",
+      "description": null,
+      "language": "Shell",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-06-29T02:52:30Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1258964153",
+      "name": "GPM_Data_Engineer-Case_Study",
+      "url": "https://github.com/michaelventura01/GPM_Data_Engineer-Case_Study",
+      "description": "transform the data, build a data model, and visualize the metrics you think matter most. ",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-06-08T03:38:59Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "1083357372",
+      "name": "healthcare-dataset-stroke-data",
+      "url": "https://github.com/michaelventura01/healthcare-dataset-stroke-data",
+      "description": "Predecir la probabilidad de que un paciente sufra un stroke (ACV) a partir de variables demográficas, clínicas y de estilo de vida.",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-08-31T00:13:58Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "811169666",
+      "name": "HOUSE-SALES-PRICING",
+      "url": "https://github.com/michaelventura01/HOUSE-SALES-PRICING",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2024-06-06T04:35:56Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "672151039",
+      "name": "hvlga-Back-End-Development-Songs",
+      "url": "https://github.com/michaelventura01/hvlga-Back-End-Development-Songs",
+      "description": null,
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2023-07-29T05:01:06Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "278896911",
+      "name": "IA-Diplomado",
+      "url": "https://github.com/michaelventura01/IA-Diplomado",
+      "description": null,
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-07-11T16:38:00Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "291569822",
+      "name": "ImagePredIA",
+      "url": "https://github.com/michaelventura01/ImagePredIA",
+      "description": null,
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-08-31T01:57:16Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "291564314",
+      "name": "ImagePrediction",
+      "url": "https://github.com/michaelventura01/ImagePrediction",
+      "description": "IA PROYECT",
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-08-30T23:01:37Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "948232559",
+      "name": "INSTRUMENTOS_DWH_POC",
+      "url": "https://github.com/michaelventura01/INSTRUMENTOS_DWH_POC",
+      "description": "POC para manejo de instrumentos alojados en alpha vantage",
+      "language": null,
+      "fork": false,
+      "archived": false,
+      "updated_at": "2025-03-14T01:08:42Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1182093648",
+      "name": "INVENTATORY_APP",
+      "url": "https://github.com/michaelventura01/INVENTATORY_APP",
+      "description": "App to define inventory purposes",
+      "language": null,
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-03-15T03:01:39Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1183853616",
+      "name": "Inventory-App",
+      "url": "https://github.com/michaelventura01/Inventory-App",
+      "description": "POC of application for inventory scenario",
+      "language": "C#",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-03-17T02:38:13Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "184923737",
+      "name": "MasterManager",
+      "url": "https://github.com/michaelventura01/MasterManager",
+      "description": null,
+      "language": "PHP",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2019-05-14T08:05:41Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "820159120",
+      "name": "Model_Tests",
+      "url": "https://github.com/michaelventura01/Model_Tests",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-08-12T03:08:13Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "277374846",
+      "name": "MongoDBPJ",
+      "url": "https://github.com/michaelventura01/MongoDBPJ",
+      "description": null,
+      "language": "JavaScript",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-07-06T00:23:06Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "1065026920",
+      "name": "MongoDB_Final_Project",
+      "url": "https://github.com/michaelventura01/MongoDB_Final_Project",
+      "description": "PROYECTO FINAL PARA DEMOSTRACION DE MODELO USANDO MONGO DB PARA LA MATERIA BASE DE DATOS II",
+      "language": "JavaScript",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2025-09-27T00:05:18Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "281557083",
+      "name": "MovieRecomendation",
+      "url": "https://github.com/michaelventura01/MovieRecomendation",
+      "description": "using ML API from .net",
+      "language": "C#",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-07-22T02:56:11Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "800277335",
+      "name": "notebook",
+      "url": "https://github.com/michaelventura01/notebook",
+      "description": "coursera tool notebook",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2024-05-14T03:12:11Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1271813038",
+      "name": "OPTIMIZACION_CASOS_ESTUDIOS",
+      "url": "https://github.com/michaelventura01/OPTIMIZACION_CASOS_ESTUDIOS",
+      "description": "Repositorio enfocado a la optimizacion de casos empleando un enfoque matematico tanto para maximiacion como minimizacion",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-09-14T02:20:58Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main",
+      "linkedin_posts": [
+        {
+          "language": "fr",
+          "title": "Études de cas en optimisation — Des données aux meilleures décisions",
+          "url": "https://fr.linkedin.com/posts/michael-ventura-843550108_datascience-optimisation-optimisationmath%C3%A9matique-activity-7505974740503805953-90Db"
+        }
+      ]
+    },
+    {
+      "id": "1000578448",
+      "name": "OULAD_ETL_EDA",
+      "url": "https://github.com/michaelventura01/OULAD_ETL_EDA",
+      "description": "ETL para gestion de datos de base de datos oulad",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2025-06-15T03:33:19Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main",
+      "linkedin_posts": [
+        {
+          "language": "en",
+          "title": "ETL and EDA Project with Open University Learning Analytics Dataset",
+          "url": "https://www.linkedin.com/posts/michael-ventura-843550108_dataengineering-dataanalytics-datascience-activity-7472344157643153408-0rfR"
+        }
+      ]
+    },
+    {
+      "id": "916942908",
+      "name": "PINK-FLAINGO-CAPSTONE",
+      "url": "https://github.com/michaelventura01/PINK-FLAINGO-CAPSTONE",
+      "description": "Capstone project for big data San Diego University Specialization",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-07-13T18:18:16Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "175919464",
+      "name": "pokemon",
+      "url": "https://github.com/michaelventura01/pokemon",
+      "description": null,
+      "language": "PHP",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2019-03-16T03:07:09Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "809560513",
+      "name": "Predicciones",
+      "url": "https://github.com/michaelventura01/Predicciones",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2024-06-03T02:21:02Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1192251754",
+      "name": "PREDICCION_BICICLETAS_ALQUILADAS",
+      "url": "https://github.com/michaelventura01/PREDICCION_BICICLETAS_ALQUILADAS",
+      "description": "Ayuda a la planificación de stock, mantenimiento y personal en una empresa de bicicletas compartidas.",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-03-26T03:14:54Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1187694349",
+      "name": "PREDICCION_COMBUSTIBLE_RD",
+      "url": "https://github.com/michaelventura01/PREDICCION_COMBUSTIBLE_RD",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-03-22T14:56:38Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1010897427",
+      "name": "Proyecto_final_ciencia_de_Datos_I",
+      "url": "https://github.com/michaelventura01/Proyecto_final_ciencia_de_Datos_I",
+      "description": "proyecto final de maestria de ciencia de datos e inteligencia artificial, para la materia de ciencia de datos I",
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-07-21T16:16:41Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "1188021319",
+      "name": "PRUEBA_MODELOS_REGRESION_CLASIFICACION",
+      "url": "https://github.com/michaelventura01/PRUEBA_MODELOS_REGRESION_CLASIFICACION",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-03-22T02:00:47Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "277210315",
+      "name": "QUOTES",
+      "url": "https://github.com/michaelventura01/QUOTES",
+      "description": null,
+      "language": "HTML",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-07-05T01:20:58Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "677888068",
+      "name": "react_budget_app",
+      "url": "https://github.com/michaelventura01/react_budget_app",
+      "description": null,
+      "language": "JavaScript",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2023-08-13T01:32:50Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "835477205",
+      "name": "ROBOCORP_NEWS_RPA",
+      "url": "https://github.com/michaelventura01/ROBOCORP_NEWS_RPA",
+      "description": "CHALLENGE, PROPOSED",
+      "language": "HTML",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-08-19T20:06:16Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main",
+      "linkedin_posts": [
+        {
+          "language": "en",
+          "title": "Robocorp News RPA — Automating News Intelligence with RPA",
+          "url": "https://www.linkedin.com/posts/michael-ventura-843550108_rpa-robocorp-python-activity-7497657735820414976-Okjs"
+        }
+      ]
+    },
+    {
+      "id": "353133442",
+      "name": "rymconsulting",
+      "url": "https://github.com/michaelventura01/rymconsulting",
+      "description": "pagina de auditoria ficticia",
+      "language": "TypeScript",
+      "fork": true,
+      "archived": false,
+      "updated_at": "2021-03-30T21:10:21Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "developer"
+    },
+    {
+      "id": "989384535",
+      "name": "SAKILA_CRUD",
+      "url": "https://github.com/michaelventura01/SAKILA_CRUD",
+      "description": "Projecto para asignatura de CIENCIA DE DATOS",
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2025-05-26T16:44:28Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "990304183",
+      "name": "SAKILA_CRUD_ORM_API",
+      "url": "https://github.com/michaelventura01/SAKILA_CRUD_ORM_API",
+      "description": "CRUD para emplear un ORM con el consumo de la base de datos sakila",
+      "language": null,
+      "fork": false,
+      "archived": false,
+      "updated_at": "2025-06-02T03:31:49Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "277360780",
+      "name": "SequelizePJ",
+      "url": "https://github.com/michaelventura01/SequelizePJ",
+      "description": null,
+      "language": "JavaScript",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-07-05T18:30:46Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "673611588",
+      "name": "sfvih-Back-end-Development-Capstone",
+      "url": "https://github.com/michaelventura01/sfvih-Back-end-Development-Capstone",
+      "description": null,
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2023-08-02T03:09:09Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "651749078",
+      "name": "SharingCourseraAPP",
+      "url": "https://github.com/michaelventura01/SharingCourseraAPP",
+      "description": "repository for sharing contact app for capstone",
+      "language": "Java",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2023-06-10T01:51:39Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "677892646",
+      "name": "shopping-app",
+      "url": "https://github.com/michaelventura01/shopping-app",
+      "description": null,
+      "language": "JavaScript",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2023-08-13T02:03:12Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "277449148",
+      "name": "SoftwareTechnologiesPJ",
+      "url": "https://github.com/michaelventura01/SoftwareTechnologiesPJ",
+      "description": "this is a project that implements an api with a client, this is using nodejs(express) and angular",
+      "language": "JavaScript",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-07-06T14:08:12Z",
+      "topics": [],
+      "stars": 1,
+      "default_branch": "master"
+    },
+    {
+      "id": "1088395118",
+      "name": "Soluci-n_Agentica_NLP-Colaborativa",
+      "url": "https://github.com/michaelventura01/Soluci-n_Agentica_NLP-Colaborativa",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2025-11-02T22:03:38Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "820207939",
+      "name": "space_x_launch",
+      "url": "https://github.com/michaelventura01/space_x_launch",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2024-07-01T22:57:36Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "827551988",
+      "name": "statistics-derived-prices-",
+      "url": "https://github.com/michaelventura01/statistics-derived-prices-",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2024-07-28T03:00:21Z",
+      "topics": [],
+      "stars": 1,
+      "default_branch": "main"
+    },
+    {
+      "id": "1040461687",
+      "name": "TASKMANAGER",
+      "url": "https://github.com/michaelventura01/TASKMANAGER",
+      "description": "SOLUCION SIMPLE DE TASKMANAGER EMPLEANDO ONION ARCHITECTURE",
+      "language": null,
+      "fork": false,
+      "archived": false,
+      "updated_at": "2025-08-19T02:46:29Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "main"
+    },
+    {
+      "id": "327505663",
+      "name": "TraineeOnready",
+      "url": "https://github.com/michaelventura01/TraineeOnready",
+      "description": "codigo en java para organizar estructura de manejo de vehiculos referente al uso de herencia y polimorfismo, usando diversos paquetes",
+      "language": "Java",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2021-01-07T05:28:31Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "323750122",
+      "name": "VentaProductos",
+      "url": "https://github.com/michaelventura01/VentaProductos",
+      "description": null,
+      "language": null,
+      "fork": false,
+      "archived": false,
+      "updated_at": "2020-12-22T22:57:32Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "developer"
+    },
+    {
+      "id": "1114020930",
+      "name": "visualizacion_I_Datos_proyecto_final",
+      "url": "https://github.com/michaelventura01/visualizacion_I_Datos_proyecto_final",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2025-12-10T19:40:44Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "1394404563",
+      "name": "WEATHERSENSOR_BIGDATA",
+      "url": "https://github.com/michaelventura01/WEATHERSENSOR_BIGDATA",
+      "description": null,
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2026-09-30T04:29:20Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    },
+    {
+      "id": "665797542",
+      "name": "xzceb-flask_eng_fr",
+      "url": "https://github.com/michaelventura01/xzceb-flask_eng_fr",
+      "description": "french translator",
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "updated_at": "2023-07-13T04:24:26Z",
+      "topics": [],
+      "stars": 0,
+      "default_branch": "master"
+    }
+  ]
+}
