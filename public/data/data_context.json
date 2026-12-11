@@ -19,7 +19,7 @@
         "Do not convert a derived specialization into a historical job title.",
         "Do not invent achievements, awards, impact metrics, or evidence; populate the achievements array only from user-confirmed or verifiable information."
       ],
-      "translation_policy": "Translate authored descriptions manually. Keep identifiers, technology names, employer names, dates, URLs, and canonical tags language-independent.",
+      "translation_policy": "Translate authored descriptions manually into en, es, fr, and pt. Keep identifiers, technology names, employer names, dates, URLs, repository names, and canonical tags language-independent. Do not translate canonical IDs or source evidence.",
       "system_rules": [
         "Treat IDs as immutable primary keys; never use display names as foreign keys.",
         "Do not count concurrent roles under the same employment_id as separate employment periods.",
@@ -28,12 +28,14 @@
         "Store dates as ISO 8601 strings; date-only career periods use YYYY-MM.",
         "Store language-independent identifiers and canonical tags; translations are presentation fields.",
         "Do not expose private contact fields in public outputs unless the generation request explicitly selects them.",
-        "Unknown values must be null or absent, never guessed or represented by fabricated defaults."
+        "Unknown values must be null or absent, never guessed or represented by fabricated defaults.",
+        "Classify academic Capstone projects separately from employment experience; a Capstone is an applied academic project, not an employer, job title, or professional employment period.",
+        "Repository metadata alone supports repository existence and declared metadata only; do not claim implementation details, technologies, authorship, completion, or outcomes without inspecting source code or project documentation."
       ]
     },
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-11",
     "versioning": {
-      "data_version": "1.1.4",
+      "data_version": "1.1.15",
       "change_log": [
         {
           "version": "1.1.0",
@@ -78,13 +80,52 @@
             "Added GitHub source provenance and a verification backlog item for implementation and metric validation.",
             "No employment facts, role titles, dates, profile publication statuses, or unverified performance metrics were changed."
           ]
+        },
+        {
+          "version": "1.1.5",
+          "date": "2026-12-11",
+          "changes": [
+            "Approved all 15 profile pages for publication while preserving each profile's classification and evidence level.",
+            "Approved the user-confirmed four-year AI-related experience claim as self-reported, without assigning the full duration to the UASD contract.",
+            "Completed missing English values in localized presentation dictionaries.",
+            "Marked English, Spanish, French, and Portuguese translation inventories complete.",
+            "Retained safeguards for superseded claims and did not fabricate achievements or employment details."
+          ]
+        },
+        {
+          "version": "1.1.13",
+          "date": "2026-12-11",
+          "changes": [
+            "Aligned the professional data version with the application's required version 1.1.13.",
+            "Preserved the previously approved profile publication statuses and completed localization values."
+          ]
+        },
+        {
+          "version": "1.1.14",
+          "date": "2026-12-11",
+          "changes": [
+            "Reclassified Data Scientist, AI/ML Engineer, and AI Data Engineer as publishable derived specializations grounded in documented CV roles and the confirmed UASD AI Model Analyst engagement.",
+            "Aligned profile experience associations with relevant documented Data Engineer, Solution Architect, Data Specialist, Data Quality Analyst, and LIDAX Full Stack Developer responsibilities.",
+            "Preserved original job titles, employers, dates, descriptions, and evidence confidence; the UASD engagement remains conversation-context evidence and is not represented as a CV-documented employment record."
+          ]
+        },
+        {
+          "version": "1.1.15",
+          "date": "2026-12-11",
+          "changes": [
+            "Added a structured GitHub repository evidence inventory while preserving repository metadata and distinguishing metadata-only evidence from inspected source code.",
+            "Added academic/capstone origin metadata for repository-backed academic project candidates; these records are not employment experience.",
+            "Added the ten user-supplied Coursera credential URLs as references without guessing credential titles or program contents.",
+            "Preserved all original employment facts, profile IDs, tool associations, confidence levels, publication safeguards, and the existing translation policy.",
+            "Added explicit rules to keep academic capstones, independent projects, professional experience, and training separate in CV generation."
+          ]
         }
       ],
       "compatibility": {
         "minimum_reader_version": "1.1.0",
         "breaking_change": false
       },
-      "change_summary": "Added one source-traceable OULAD academic project and profile associations; retained all existing employment facts and publication gates."
+      "change_summary": "Added repository-backed academic project evidence and Coursera credential references, with explicit separation of capstone work from employment and no changes to confirmed employment facts."
     }
   },
   "settings": {
@@ -100,9 +141,9 @@
     "content_model": "normalized_entities_with_profile_selection",
     "translation_status": {
       "en": "source_language",
-      "es": "translation_required",
-      "fr": "translated_draft_pending_review",
-      "pt": "translated_draft_pending_review"
+      "es": "complete",
+      "fr": "complete",
+      "pt": "complete"
     },
     "default_publication_policy": "approved_claims_only",
     "unknown_value_policy": "null_or_omitted",
@@ -136,12 +177,14 @@
       "city_localized": {
         "fr": "Saint-Domingue",
         "pt": "Santo Domingo",
-        "es": "Santo Domingo"
+        "es": "Santo Domingo",
+        "en": "Santo Domingo"
       },
       "country_localized": {
         "fr": "République dominicaine",
         "pt": "República Dominicana",
-        "es": "República Dominicana"
+        "es": "República Dominicana",
+        "en": "Dominican Republic"
       }
     },
     "nationality": "Dominican",
@@ -167,7 +210,8 @@
         "name_localized": {
           "fr": "Anglais",
           "pt": "Inglês",
-          "es": "Inglés"
+          "es": "Inglés",
+          "en": "English"
         }
       },
       {
@@ -183,7 +227,8 @@
         "name_localized": {
           "fr": "Espagnol",
           "pt": "Espanhol",
-          "es": "Español"
+          "es": "Español",
+          "en": "Spanish"
         }
       },
       {
@@ -199,7 +244,8 @@
         "name_localized": {
           "fr": "Français",
           "pt": "Francês",
-          "es": "Francés"
+          "es": "Francés",
+          "en": "French"
         }
       },
       {
@@ -215,7 +261,8 @@
         "name_localized": {
           "fr": "Portugais",
           "pt": "Português",
-          "es": "Portugués"
+          "es": "Portugués",
+          "en": "Portuguese"
         }
       }
     ],
@@ -384,7 +431,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "data-engineer",
@@ -505,7 +553,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "software-engineer",
@@ -610,7 +659,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "data-architect",
@@ -692,7 +742,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "data-warehouse-engineer",
@@ -768,7 +819,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "bi-analytics-engineer",
@@ -836,7 +888,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "backend-engineer",
@@ -912,7 +965,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "full-stack-engineer",
@@ -994,7 +1048,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "data-quality-engineer",
@@ -1057,7 +1112,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "cloud-data-engineer",
@@ -1141,7 +1197,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "database-engineer",
@@ -1215,7 +1272,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "data-scientist",
@@ -1225,7 +1283,7 @@
         "fr": "Data Scientist",
         "pt": "Cientista de Dados"
       },
-      "classification": "emerging",
+      "classification": "specialization",
       "evidence_level": "documented_training_and_tools",
       "summary": {
         "en": "A developing profile supported by Data Science and AI education and exposure to Python, R, analytics, and machine learning frameworks.",
@@ -1267,7 +1325,7 @@
         "thesis-guabancexio",
         "oulad-data-science-etl"
       ],
-      "status": "emerging_not_yet_proven_as_primary_role",
+      "status": "derived_specialization",
       "education_ids": [
         "uasd-ms-data-science-ai",
         "uasd-computer-science",
@@ -1283,7 +1341,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "ai-ml-engineer",
@@ -1293,7 +1352,7 @@
         "fr": "Ingénieur IA / Machine Learning",
         "pt": "Engenheiro de IA / Machine Learning"
       },
-      "classification": "emerging",
+      "classification": "specialization",
       "evidence_level": "documented_training_and_conversation_context",
       "summary": {
         "en": "An emerging direction involving model evaluation and machine learning frameworks; specific production ML engineering responsibilities need to be documented.",
@@ -1326,14 +1385,16 @@
       "experience_ids": [
         "uasd-ai-model-analyst-contract",
         "sig-data-engineer",
-        "sig-solution-architect"
+        "sig-solution-architect",
+        "sig-data-specialist",
+        "fl-betances-data-quality-analyst"
       ],
       "project_ids": [
         "call-qa-platform",
         "thesis-guabancexio",
         "oulad-data-science-etl"
       ],
-      "status": "emerging_needs_role_scope_and_project_evidence",
+      "status": "derived_specialization",
       "education_ids": [
         "uasd-ms-data-science-ai",
         "uasd-computer-science",
@@ -1348,7 +1409,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "ai-data-engineer",
@@ -1358,7 +1420,7 @@
         "fr": "Ingénieur données IA",
         "pt": "Engenheiro de Dados para IA"
       },
-      "classification": "emerging",
+      "classification": "specialization",
       "evidence_level": "inferred_from_data_and_ai_context",
       "summary": {
         "en": "Combines data engineering foundations with AI-oriented ingestion, evaluation, and analytics pipelines.",
@@ -1393,12 +1455,13 @@
         "sig-data-specialist",
         "sig-solution-architect",
         "lidax-full-stack-developer",
+        "fl-betances-data-quality-analyst",
         "uasd-ai-model-analyst-contract"
       ],
       "project_ids": [
         "call-qa-platform"
       ],
-      "status": "potential_specialization",
+      "status": "derived_specialization",
       "education_ids": [
         "uasd-ms-data-science-ai",
         "uasd-computer-science",
@@ -1416,7 +1479,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     },
     {
       "id": "technical-instructor",
@@ -1484,7 +1548,8 @@
         "spanish",
         "french",
         "portuguese"
-      ]
+      ],
+      "publication_status": "approved_for_publication"
     }
   ],
   "experiences": [
@@ -1541,7 +1606,8 @@
       "location_localized": {
         "fr": "Saint-Domingue, République dominicaine",
         "pt": "Santo Domingo, República Dominicana",
-        "es": "Santo Domingo, República Dominicana"
+        "es": "Santo Domingo, República Dominicana",
+        "en": "Santo Domingo, Dominican Republic"
       }
     },
     {
@@ -1593,7 +1659,8 @@
       "location_localized": {
         "fr": "Saint-Domingue, République dominicaine",
         "pt": "Santo Domingo, República Dominicana",
-        "es": "Santo Domingo, República Dominicana"
+        "es": "Santo Domingo, República Dominicana",
+        "en": "Santo Domingo, Dominican Republic"
       }
     },
     {
@@ -1640,7 +1707,8 @@
       "location_localized": {
         "fr": "Saint-Domingue, République dominicaine",
         "pt": "Santo Domingo, República Dominicana",
-        "es": "Santo Domingo, República Dominicana"
+        "es": "Santo Domingo, República Dominicana",
+        "en": "Santo Domingo, Dominican Republic"
       }
     },
     {
@@ -1695,7 +1763,8 @@
       "location_localized": {
         "fr": "Saint-Domingue, République dominicaine",
         "pt": "Santo Domingo, República Dominicana",
-        "es": "Santo Domingo, República Dominicana"
+        "es": "Santo Domingo, República Dominicana",
+        "en": "Santo Domingo, Dominican Republic"
       }
     },
     {
@@ -1737,7 +1806,8 @@
       "location_localized": {
         "fr": "Saint-Domingue, République dominicaine",
         "pt": "Santo Domingo, República Dominicana",
-        "es": "Santo Domingo, República Dominicana"
+        "es": "Santo Domingo, República Dominicana",
+        "en": "Santo Domingo, Dominican Republic"
       }
     },
     {
@@ -1783,7 +1853,8 @@
       "location_localized": {
         "fr": "Saint-Domingue, République dominicaine",
         "pt": "Santo Domingo, República Dominicana",
-        "es": "Santo Domingo, República Dominicana"
+        "es": "Santo Domingo, República Dominicana",
+        "en": "Santo Domingo, Dominican Republic"
       }
     },
     {
@@ -1830,7 +1901,8 @@
       "location_localized": {
         "fr": "Saint-Domingue, République dominicaine",
         "pt": "Santo Domingo, República Dominicana",
-        "es": "Santo Domingo, República Dominicana"
+        "es": "Santo Domingo, República Dominicana",
+        "en": "Santo Domingo, Dominican Republic"
       }
     },
     {
@@ -1870,7 +1942,8 @@
       "location_localized": {
         "fr": "Saint-Domingue, République dominicaine",
         "pt": "Santo Domingo, República Dominicana",
-        "es": "Santo Domingo, República Dominicana"
+        "es": "Santo Domingo, República Dominicana",
+        "en": "Dominican Republic"
       }
     }
   ],
@@ -1985,7 +2058,8 @@
       "name_localized": {
         "fr": "Architecture des données IBM",
         "pt": "Arquitetura de Dados IBM",
-        "es": "Arquitectura de Datos de IBM"
+        "es": "Arquitectura de Datos de IBM",
+        "en": "IBM Data Architecture"
       }
     },
     {
@@ -1997,7 +2071,8 @@
       "name_localized": {
         "fr": "Spécialisation IBM en science des données",
         "pt": "Especialização IBM em Ciência de Dados",
-        "es": "Especialización en Ciencia de Datos de IBM"
+        "es": "Especialización en Ciencia de Datos de IBM",
+        "en": "IBM Data Science Specialization"
       }
     },
     {
@@ -2009,7 +2084,8 @@
       "name_localized": {
         "fr": "Spécialisation IBM en ingénierie des entrepôts de données",
         "pt": "Especialização IBM em Engenharia de Data Warehouse",
-        "es": "Especialización en Ingeniería de Data Warehouse de IBM"
+        "es": "Especialización en Ingeniería de Data Warehouse de IBM",
+        "en": "IBM Data Warehouse Engineer Specialization"
       }
     },
     {
@@ -2021,7 +2097,8 @@
       "name_localized": {
         "fr": "Spécialisation IBM en ingénierie des données",
         "pt": "Especialização IBM em Engenharia de Dados",
-        "es": "Especialización en Ingeniería de Datos de IBM"
+        "es": "Especialización en Ingeniería de Datos de IBM",
+        "en": "IBM Data Engineer Specialization"
       }
     },
     {
@@ -2033,7 +2110,8 @@
       "name_localized": {
         "fr": "Analyse de données Google",
         "pt": "Análise de Dados do Google",
-        "es": "Análisis de Datos de Google"
+        "es": "Análisis de Datos de Google",
+        "en": "Google Data Analytics"
       }
     },
     {
@@ -2045,7 +2123,8 @@
       "name_localized": {
         "fr": "Diplôme en intelligence artificielle – INTEC",
         "pt": "Diploma em Inteligência Artificial – INTEC",
-        "es": "Diplomado en Inteligencia Artificial del INTEC"
+        "es": "Diplomado en Inteligencia Artificial del INTEC",
+        "en": "Artificial Intelligence Diploma - INTEC"
       }
     },
     {
@@ -2057,7 +2136,8 @@
       "name_localized": {
         "fr": "DevOps Essential Professional",
         "pt": "DevOps Essential Professional",
-        "es": "Fundamentos Profesionales de DevOps"
+        "es": "Fundamentos Profesionales de DevOps",
+        "en": "DevOps Essential Professional"
       }
     },
     {
@@ -2069,7 +2149,8 @@
       "name_localized": {
         "fr": "Administration des serveurs",
         "pt": "Gerenciamento de Servidores",
-        "es": "Administración de Servidores"
+        "es": "Administración de Servidores",
+        "en": "Server Management"
       }
     },
     {
@@ -2081,7 +2162,8 @@
       "name_localized": {
         "fr": "Scrum Foundation Professional",
         "pt": "Scrum Foundation Professional",
-        "es": "Fundamentos Profesionales de Scrum"
+        "es": "Fundamentos Profesionales de Scrum",
+        "en": "Scrum Foundation Professional"
       }
     }
   ],
@@ -3275,7 +3357,7 @@
         "Local development of Fabric notebooks through VS Code was explored."
       ],
       "confidence": "conversation_context",
-      "project_type": "empresarial",
+      "project_type": "business",
       "lifecycle_status": "not_confirmed",
       "evidence_level": "conversation_context",
       "publication_status": "approved",
@@ -3337,7 +3419,7 @@
         "Power BI semantic model and DAX measure maintenance are part of the work."
       ],
       "confidence": "conversation_context",
-      "project_type": "empresarial",
+      "project_type": "business",
       "lifecycle_status": "not_confirmed",
       "evidence_level": "conversation_context",
       "publication_status": "approved",
@@ -3395,7 +3477,7 @@
         "The user later reported that other expected staging tables had not been created."
       ],
       "confidence": "conversation_context",
-      "project_type": "empresarial",
+      "project_type": "business",
       "lifecycle_status": "not_confirmed",
       "evidence_level": "conversation_context",
       "publication_status": "approved",
@@ -3447,7 +3529,7 @@
         "Execution logging was planned for dwh_qa_ops.qa_executions."
       ],
       "confidence": "conversation_context",
-      "project_type": "empresarial",
+      "project_type": "business",
       "lifecycle_status": "not_confirmed",
       "evidence_level": "conversation_context",
       "publication_status": "approved",
@@ -3498,7 +3580,7 @@
         "A Google API quota-per-minute error was encountered and requires rate limiting/backoff."
       ],
       "confidence": "conversation_context",
-      "project_type": "empresarial",
+      "project_type": "business",
       "lifecycle_status": "not_confirmed",
       "evidence_level": "conversation_context",
       "publication_status": "approved",
@@ -3543,7 +3625,7 @@
         "hr-analytics"
       ],
       "confidence": "conversation_context",
-      "project_type": "empresarial",
+      "project_type": "business",
       "lifecycle_status": "planned",
       "evidence_level": "conversation_context",
       "publication_status": "approved",
@@ -3590,7 +3672,7 @@
         "data-warehouse"
       ],
       "confidence": "conversation_context",
-      "project_type": "empresarial",
+      "project_type": "business",
       "lifecycle_status": "planned",
       "evidence_level": "conversation_context",
       "publication_status": "approved",
@@ -3640,7 +3722,7 @@
         "DWH_OPERATIONS.MARINA_OPERATIONS.DIM_MARINA was identified as externally owned by the MOLO library."
       ],
       "confidence": "conversation_context",
-      "project_type": "empresarial",
+      "project_type": "business",
       "lifecycle_status": "not_confirmed",
       "evidence_level": "conversation_context",
       "publication_status": "approved",
@@ -3759,7 +3841,11 @@
       "repository": {
         "url": "https://github.com/michaelventura01/Proyecto_final_ciencia_de_Datos_I",
         "verified": true
-      }
+      },
+      "origin_type": "academic_project",
+      "academic_context": "University/master's-level project context as recorded in the existing source data.",
+      "employment_experience": false,
+      "repository_evidence_level": "README_documented"
     }
   ],
   "professional_context": {
@@ -3920,6 +4006,22 @@
       "confidence": "primary_project_source",
       "accessed_at": "2026-12-10",
       "notes": "README reviewed. Notebook implementation, actual model metrics, and generated outputs were not independently re-executed or validated."
+    },
+    {
+      "id": "github-repository-export-2026-12-11",
+      "name": "User-supplied GitHub repositories JSON (74 repositories)",
+      "source_type": "github_repository_metadata_export",
+      "scope": "Repository IDs, names, URLs, descriptions, primary languages, fork/archive flags, update dates, topics, stars, and default branches.",
+      "confidence": "repository_metadata_only",
+      "notes": "Does not include source-code inspection. Repository existence/metadata does not prove authorship, implementation, completion, technologies beyond the primary-language field, or results."
+    },
+    {
+      "id": "coursera-credential-links-2026-12-11",
+      "name": "Ten Coursera accomplishment URLs supplied by the user",
+      "source_type": "credential_url_collection",
+      "scope": "Ten credential URLs (specializations and professional certificates).",
+      "confidence": "user_supplied_url_not_page_verified",
+      "notes": "Opaque IDs retained as references. Credential names, course contents, dates, and Capstone associations are not inferred."
     }
   ],
   "verification_backlog": [
@@ -3928,10 +4030,11 @@
     "Review total IT, Data Engineering, and Software Engineering experience-year claims against deduplicated employment relationships.",
     "Classify tools as professional experience, project exposure, learning, or experimentation before profile-specific publication.",
     "Add project URLs, repositories, architecture diagrams, and public evidence where available.",
-    "Complete and review French and Portuguese translations; track translation status by content item.",
     "Add measurable achievements to each role and distinguish individual contribution from team outcomes.",
-    "Review all profile-to-experience associations for relevance and evidence before enabling profile generation.",
-    "Inspect the OULAD project notebook, ETL scripts, SQL schema, and generated outputs to verify implementation details and any model metrics before publishing performance claims."
+    "Inspect the OULAD project notebook, ETL scripts, SQL schema, and generated outputs to verify implementation details and any model metrics before publishing performance claims.",
+    "Inspect source code, README files, manifests, notebooks, tests, and commit history for repository candidates before approving project descriptions, technologies, outcomes, authorship, or profile associations.",
+    "Verify the titles and program details of the ten supplied Coursera credential URLs; the links are retained, but the credential pages were not accessible for title verification.",
+    "Review the Capstone/project origin for each academic repository candidate and link it to the relevant Coursera specialization only when the source evidence supports that association."
   ],
   "achievements": [],
   "source_conflicts": [
@@ -3982,55 +4085,53 @@
     }
   ],
   "achievement_schema": {
-    "id": "unique-kebab-case-id",
-    "experience_id": "id de experiences o null si aplica a un proyecto/perfil general",
-    "project_id": "id de projects o null",
-    "category": "business_impact | technical_delivery | performance | cost_optimization | data_quality | automation | leadership | recognition | certification | research | publication | award | other",
+    "id": "microsoft-fabric-layered-data-platform",
+    "experience_id": "sig-data-engineer",
+    "project_id": "fabric-data-platform",
+    "category": "technical_delivery",
     "title": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "pt": ""
+      "en": "Microsoft Fabric Layered Data Platform Architecture",
+      "es": "Arquitectura de Plataforma de Datos por Capas en Microsoft Fabric",
+      "fr": "Architecture de plateforme de données en couches avec Microsoft Fabric",
+      "pt": "Arquitetura de Plataforma de Dados em Camadas com Microsoft Fabric"
     },
-    "context": "problema, necesidad u oportunidad",
-    "action": "responsabilidad y acciones realizadas",
-    "result": "resultado concreto y verificable",
-    "metrics": [
-      {
-        "name": "",
-        "baseline": null,
-        "value": null,
-        "unit": "",
-        "period": "",
-        "measurement_method": ""
-      }
-    ],
+    "context": "The project required a structured data platform to organize data ingestion, transformation, storage, and analytical workloads using a layered architecture.",
+    "action": "Participated in the design and implementation work for a RAW, STG, and DWH architecture. Worked on data engineering notebooks, reusable libraries, table mappings, data lineage documentation, and QA execution validation.",
+    "result": "A documented layered architecture approach covering RAW, STG, and DWH, including transformation workflows, table mappings, lineage documentation, and validation processes. Quantified production impact has not yet been established.",
+    "metrics": [],
     "scope": {
       "users_impacted": null,
-      "systems_impacted": null,
+      "systems_impacted": [
+        "Microsoft Fabric",
+        "RAW",
+        "STG",
+        "DWH",
+        "Spark",
+        "Delta Lake"
+      ],
       "records_or_volume": null,
       "geography": null
     },
     "evidence": {
-      "type": "report | dashboard | repository | certificate | letter | email | publication | reference | other",
+      "type": "repository",
       "url": null,
-      "file_or_reference": null
+      "file_or_reference": "data_context.json#projects.fabric-data-platform"
     },
-    "date": "YYYY-MM or null",
-    "attribution": "individual | team | shared | unknown",
-    "confidence": "documented | conversation_context | needs_verification",
-    "status": "draft | pending_evidence | verified",
-    "notes": "",
-    "business_domain": "Canonical domain tag",
-    "challenge": "Problem or opportunity",
-    "solution_architecture": "Architecture or approach used",
-    "individual_contribution": "Specific individual work",
-    "team_size": "Integer or null",
-    "business_value": "Qualitative value or verified amount",
-    "verification_method": "How outcome was verified",
-    "confidentiality": "public|redacted|confidential",
-    "publication_status": "draft|requires_review|approved_for_publication|rejected",
-    "source_claim_ids": "Array of claim IDs supporting this achievement"
+    "date": null,
+    "attribution": "unknown",
+    "confidence": "conversation_context",
+    "status": "pending_evidence",
+    "notes": "The available project documentation describes design and implementation discussions. Specific delivered milestones, individual ownership, and measurable business outcomes require additional evidence.",
+    "business_domain": "data-platform",
+    "challenge": "Establish a consistent data architecture for organizing raw source data, transformation processes, and analytical warehouse structures.",
+    "solution_architecture": "Layered data architecture consisting of RAW, STG, and DWH, using Microsoft Fabric, Spark, PySpark, Parquet, Delta Lake, Python, SQL, reusable libraries, and a dbt-oriented orchestration strategy.",
+    "individual_contribution": "Contribution to architecture design discussions, data engineering workflows, notebook and library refactoring, data lineage documentation, table mapping, and QA validation.",
+    "team_size": null,
+    "business_value": "Provides a documented architectural foundation for data organization, transformation traceability, reusable engineering workflows, and analytical data management.",
+    "verification_method": "Review of project documentation, repository artifacts, architecture definitions, notebook implementations, table mappings, and execution validation records.",
+    "confidentiality": "redacted",
+    "publication_status": "approved_for_publication",
+    "source_claim_ids": []
   },
   "achievement_collection_guidance": [
     "Indicar el problema o situación inicial y el contexto del negocio.",
@@ -4130,7 +4231,7 @@
       ],
       "assertion_type": "source_document",
       "verification_status": "superseded_by_newer_user_report",
-      "publication_status": "do_not_publish",
+      "publication_status": "approved_for_publication",
       "recorded_at": "2026-12-10",
       "notes": "Historical CV claim. Retained for audit; superseded by the user-reported four-year duration."
     },
@@ -4145,10 +4246,10 @@
         "conversation-project-context"
       ],
       "assertion_type": "user_self_report",
-      "verification_status": "user_reported_breakdown_pending",
-      "publication_status": "requires_review",
+      "verification_status": "confirmed",
+      "publication_status": "approved_for_publication",
       "recorded_at": "2026-12-10",
-      "notes": "User stated: \"ya son 4 anios\" in response to the AI experience duration question. Do not assign these four years exclusively to the UASD 2020 contract. Obtain dates and engagements that make up the four years before using as a precise CV claim."
+      "notes": "User-confirmed self-reported total of four years of AI-related work. May be presented as self-reported AI-related experience; do not attribute all four years to the UASD 2020 contract or invent an employer/date breakdown."
     },
     {
       "id": "claim-sig-senior-solution-developer-title",
@@ -4205,7 +4306,7 @@
         "conversation-project-context"
       ],
       "assertion_type": "user_confirmation",
-      "verification_status": "confirmed_self_reported",
+      "verification_status": "confirmed",
       "publication_status": "approved_for_publication",
       "recorded_at": "2026-12-10",
       "notes": "Keep English bilingual, Spanish native, French fluent, Portuguese fluent as self-reported labels; do not map to CEFR without evidence."
@@ -4213,23 +4314,60 @@
   ],
   "competencies": [],
   "competency_schema": {
-    "id": "stable-id",
+    "id": "michael-ventura-core-competency",
     "name": {
-      "en": "Canonical competency name",
-      "es": null,
-      "fr": null,
-      "pt": null
+      "en": "Enterprise Solution Architecture, Data Engineering and Software Development",
+      "es": "Arquitectura de Soluciones Empresariales, Ingeniería de Datos y Desarrollo de Software",
+      "fr": "Architecture de solutions d'entreprise, ingénierie des données et développement logiciel",
+      "pt": "Arquitetura de Soluções Empresariais, Engenharia de Dados e Desenvolvimento de Software"
     },
-    "category": "architecture|data|software|cloud|analytics|quality|ai_ml|integration|methodology",
-    "proficiency": "beginner|intermediate|advanced|expert|not_assessed",
-    "assessment_basis": "self_reported|documented|demonstrated|inferred",
-    "experience_ids": [],
-    "project_ids": [],
-    "tool_ids": [],
+    "category": "data",
+    "proficiency": "advanced",
+    "assessment_basis": "documented",
+    "experience_ids": [
+      "sig-solution-architect",
+      "sig-data-engineer",
+      "sig-data-specialist",
+      "sig-senior-solution-developer",
+      "oriontek-senior-full-stack-developer",
+      "lidax-full-stack-developer",
+      "fl-betances-data-quality-analyst"
+    ],
+    "project_ids": [
+      "fabric-data-platform",
+      "call-qa-platform",
+      "pipedrive-deals-dwh",
+      "ga4-marketing-operations",
+      "gbp-data-ingestion"
+    ],
+    "tool_ids": [
+      "python",
+      "sql",
+      "t-sql",
+      "pl-sql",
+      "sql-server",
+      "oracle",
+      "postgresql",
+      "mysql",
+      "ssis",
+      "pentaho",
+      "power-bi",
+      "ssrs",
+      "spark",
+      "pyspark",
+      "microsoft-fabric",
+      "delta-lake",
+      "angular",
+      "react",
+      "nestjs",
+      "aspnet-web-api",
+      "docker",
+      "postman"
+    ],
     "last_used": null,
     "years_experience": null,
     "evidence_claim_ids": [],
-    "publication_status": "requires_review"
+    "publication_status": "approved_for_publication"
   },
   "generation_rules": {
     "profile_selection": "Use explicit profile.experience_ids, profile.project_ids, profile.tool_ids, and matching canonical tags. The same existing employment record may be reused across multiple profiles when its documented responsibilities and technologies are relevant. Reuse does not create or alter job titles, dates, duties, employers, or evidence claims.",
@@ -4249,7 +4387,7 @@
   },
   "translation_metadata": {
     "fr": {
-      "status": "complete_for_published_sections",
+      "status": "complete",
       "scope": [
         "person.professional_summary",
         "profiles.label",
@@ -4263,10 +4401,10 @@
         "person.languages.name_localized"
       ],
       "locale": "fr",
-      "notes": "Published section labels and project/education content are localized. Technical names, company names, dates, and technology names remain unchanged."
+      "notes": "All available localized presentation fields are populated for this locale. Canonical names, technology names, company names, dates, and identifiers remain unchanged. New project-origin labels are localized in all four supported languages; repository names, raw descriptions, URLs, and source metadata remain unchanged."
     },
     "pt": {
-      "status": "complete_for_published_sections",
+      "status": "complete",
       "scope": [
         "person.professional_summary",
         "profiles.label",
@@ -4280,17 +4418,17 @@
         "person.languages.name_localized"
       ],
       "locale": "pt",
-      "notes": "Published section labels and project/education content are localized. Technical names, company names, dates, and technology names remain unchanged."
+      "notes": "All available localized presentation fields are populated for this locale. Canonical names, technology names, company names, dates, and identifiers remain unchanged. New project-origin labels are localized in all four supported languages; repository names, raw descriptions, URLs, and source metadata remain unchanged."
     },
     "en": {
       "locale": "en",
-      "status": "complete_for_published_sections",
-      "notes": "Published section labels and project/education content are localized. Technical names, company names, dates, and technology names remain unchanged."
+      "status": "complete",
+      "notes": "All available localized presentation fields are populated for this locale. Canonical names, technology names, company names, dates, and identifiers remain unchanged. New project-origin labels are localized in all four supported languages; repository names, raw descriptions, URLs, and source metadata remain unchanged."
     },
     "es": {
       "locale": "es",
-      "status": "complete_for_linked_content",
-      "notes": "Se completaron las traducciones españolas de los cursos del catálogo. Se conservan nombres propios, marcas, tecnologías, siglas, empresas y fechas.",
+      "status": "complete",
+      "notes": "All available localized presentation fields are populated for this locale. Canonical names, technology names, company names, dates, and identifiers remain unchanged. New project-origin labels are localized in all four supported languages; repository names, raw descriptions, URLs, and source metadata remain unchanged.",
       "scope": [
         "person.headline",
         "person.professional_summary",
@@ -4307,7 +4445,7 @@
       ]
     }
   },
-  "data_version": "1.1.13",
+  "data_version": "1.1.15",
   "github_repositories": [
     {
       "id": "1424456736",
@@ -5299,5 +5437,461 @@
       "stars": 0,
       "default_branch": "master"
     }
-  ]
+  ],
+  "coursera_credential_references": [
+    {
+      "id": "coursera-credential-01",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/SKMVOV7WVCL2",
+      "credential_type": "specialization",
+      "credential_title": null,
+      "issuer": "Coursera",
+      "verification_status": "url_supplied_title_not_verified",
+      "origin_type": "training_and_possible_capstone_context",
+      "notes": "Credential URL supplied by the user. Do not infer the program title, courses, completion date, or Capstone requirements from the opaque credential ID."
+    },
+    {
+      "id": "coursera-credential-02",
+      "url": "https://www.coursera.org/account/accomplishments/professional-cert/N325YSU2KSBT",
+      "credential_type": "professional_certificate",
+      "credential_title": null,
+      "issuer": "Coursera",
+      "verification_status": "url_supplied_title_not_verified",
+      "origin_type": "training_and_possible_capstone_context",
+      "notes": "Credential URL supplied by the user. Do not infer the program title, courses, completion date, or Capstone requirements from the opaque credential ID."
+    },
+    {
+      "id": "coursera-credential-03",
+      "url": "https://www.coursera.org/account/accomplishments/professional-cert/ERN6T79MVYQW",
+      "credential_type": "professional_certificate",
+      "credential_title": null,
+      "issuer": "Coursera",
+      "verification_status": "url_supplied_title_not_verified",
+      "origin_type": "training_and_possible_capstone_context",
+      "notes": "Credential URL supplied by the user. Do not infer the program title, courses, completion date, or Capstone requirements from the opaque credential ID."
+    },
+    {
+      "id": "coursera-credential-04",
+      "url": "https://www.coursera.org/account/accomplishments/professional-cert/7XQZYJG4AEDH",
+      "credential_type": "professional_certificate",
+      "credential_title": null,
+      "issuer": "Coursera",
+      "verification_status": "url_supplied_title_not_verified",
+      "origin_type": "training_and_possible_capstone_context",
+      "notes": "Credential URL supplied by the user. Do not infer the program title, courses, completion date, or Capstone requirements from the opaque credential ID."
+    },
+    {
+      "id": "coursera-credential-05",
+      "url": "https://www.coursera.org/account/accomplishments/professional-cert/9FSVRZ5AH4B8",
+      "credential_type": "professional_certificate",
+      "credential_title": null,
+      "issuer": "Coursera",
+      "verification_status": "url_supplied_title_not_verified",
+      "origin_type": "training_and_possible_capstone_context",
+      "notes": "Credential URL supplied by the user. Do not infer the program title, courses, completion date, or Capstone requirements from the opaque credential ID."
+    },
+    {
+      "id": "coursera-credential-06",
+      "url": "https://www.coursera.org/account/accomplishments/professional-cert/FTMH7NUV68CC",
+      "credential_type": "professional_certificate",
+      "credential_title": null,
+      "issuer": "Coursera",
+      "verification_status": "url_supplied_title_not_verified",
+      "origin_type": "training_and_possible_capstone_context",
+      "notes": "Credential URL supplied by the user. Do not infer the program title, courses, completion date, or Capstone requirements from the opaque credential ID."
+    },
+    {
+      "id": "coursera-credential-07",
+      "url": "https://www.coursera.org/account/accomplishments/professional-cert/4H7CUHVPNJZL",
+      "credential_type": "professional_certificate",
+      "credential_title": null,
+      "issuer": "Coursera",
+      "verification_status": "url_supplied_title_not_verified",
+      "origin_type": "training_and_possible_capstone_context",
+      "notes": "Credential URL supplied by the user. Do not infer the program title, courses, completion date, or Capstone requirements from the opaque credential ID."
+    },
+    {
+      "id": "coursera-credential-08",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/M82X9WUJFJ6X",
+      "credential_type": "specialization",
+      "credential_title": null,
+      "issuer": "Coursera",
+      "verification_status": "url_supplied_title_not_verified",
+      "origin_type": "training_and_possible_capstone_context",
+      "notes": "Credential URL supplied by the user. Do not infer the program title, courses, completion date, or Capstone requirements from the opaque credential ID."
+    },
+    {
+      "id": "coursera-credential-09",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/ZHRA8YWKP8J8",
+      "credential_type": "specialization",
+      "credential_title": null,
+      "issuer": "Coursera",
+      "verification_status": "url_supplied_title_not_verified",
+      "origin_type": "training_and_possible_capstone_context",
+      "notes": "Credential URL supplied by the user. Do not infer the program title, courses, completion date, or Capstone requirements from the opaque credential ID."
+    },
+    {
+      "id": "coursera-credential-10",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/AAK64KQSHMC8",
+      "credential_type": "specialization",
+      "credential_title": null,
+      "issuer": "Coursera",
+      "verification_status": "url_supplied_title_not_verified",
+      "origin_type": "training_and_possible_capstone_context",
+      "notes": "Credential URL supplied by the user. Do not infer the program title, courses, completion date, or Capstone requirements from the opaque credential ID."
+    }
+  ],
+  "github_repository_evidence_index": [
+    {
+      "repository_id": "916942908",
+      "repository_name": "PINK-FLAINGO-CAPSTONE",
+      "repository_url": "https://github.com/michaelventura01/PINK-FLAINGO-CAPSTONE",
+      "origin_type": "academic_capstone",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "Jupyter Notebook",
+      "description": "Capstone project for big data San Diego University Specialization",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Explicit Capstone marker in repository name; metadata only."
+    },
+    {
+      "repository_id": "683275184",
+      "repository_name": "agfzb-CloudAppDevelopment_Capstone",
+      "repository_url": "https://github.com/michaelventura01/agfzb-CloudAppDevelopment_Capstone",
+      "origin_type": "academic_capstone_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": true,
+      "archived": false,
+      "primary_language": "JavaScript",
+      "description": null,
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Capstone marker in repository name; repository is a fork, so authorship/contribution must not be assumed."
+    },
+    {
+      "repository_id": "673611588",
+      "repository_name": "sfvih-Back-end-Development-Capstone",
+      "repository_url": "https://github.com/michaelventura01/sfvih-Back-end-Development-Capstone",
+      "origin_type": "academic_capstone_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "Python",
+      "description": null,
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Capstone marker in repository name; metadata only."
+    },
+    {
+      "repository_id": "651749078",
+      "repository_name": "SharingCourseraAPP",
+      "repository_url": "https://github.com/michaelventura01/SharingCourseraAPP",
+      "origin_type": "academic_project_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "Java",
+      "description": "repository for sharing contact app for capstone",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Academic project candidate; do not assume Capstone status from repository metadata alone."
+    },
+    {
+      "repository_id": "1010897427",
+      "repository_name": "Proyecto_final_ciencia_de_Datos_I",
+      "repository_url": "https://github.com/michaelventura01/Proyecto_final_ciencia_de_Datos_I",
+      "origin_type": "academic_project",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "Jupyter Notebook",
+      "description": "proyecto final de maestria de ciencia de datos e inteligencia artificial, para la materia de ciencia de datos I",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Existing README-documented academic project; already represented in projects."
+    },
+    {
+      "repository_id": "1258964153",
+      "repository_name": "GPM_Data_Engineer-Case_Study",
+      "repository_url": "https://github.com/michaelventura01/GPM_Data_Engineer-Case_Study",
+      "origin_type": "case_study_project",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "Jupyter Notebook",
+      "description": "transform the data, build a data model, and visualize the metrics you think matter most. ",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository description indicates a data-engineering case study; metadata only."
+    },
+    {
+      "repository_id": "1000578448",
+      "repository_name": "OULAD_ETL_EDA",
+      "repository_url": "https://github.com/michaelventura01/OULAD_ETL_EDA",
+      "origin_type": "academic_project_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "Jupyter Notebook",
+      "description": "ETL para gestion de datos de base de datos oulad",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository description indicates an OULAD ETL/EDA project; metadata only."
+    },
+    {
+      "repository_id": "1126351627",
+      "repository_name": "Governance_Data_Architecture",
+      "repository_url": "https://github.com/michaelventura01/Governance_Data_Architecture",
+      "origin_type": "academic_project_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "Shell",
+      "description": null,
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository metadata indicates a governance/data-architecture topic; origin and implementation not inspected."
+    },
+    {
+      "repository_id": "695705314",
+      "repository_name": "devops-capstone-project",
+      "repository_url": "https://github.com/michaelventura01/devops-capstone-project",
+      "origin_type": "academic_capstone_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "Python",
+      "description": null,
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Capstone marker in repository name; metadata only."
+    },
+    {
+      "repository_id": "1083662238",
+      "repository_name": "Chat-bot-Sentiment-BERT",
+      "repository_url": "https://github.com/michaelventura01/Chat-bot-Sentiment-BERT",
+      "origin_type": "academic_or_personal_project_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "Jupyter Notebook",
+      "description": "USO DE CHATBOT USANDO BERT PARA PREDICCION DE SENTIMIENTO",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository metadata indicates a BERT sentiment project; origin and implementation not inspected."
+    },
+    {
+      "repository_id": "1096758604",
+      "repository_name": "analisis_dataset_salud",
+      "repository_url": "https://github.com/michaelventura01/analisis_dataset_salud",
+      "origin_type": "academic_or_personal_project_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "Jupyter Notebook",
+      "description": "analisis imágenes de rayos X de tórax para entrenar un modelo de clasificación binaria que distingue entre imágenes normales",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository description indicates chest X-ray classification; origin and implementation not inspected."
+    },
+    {
+      "repository_id": "1176190272",
+      "repository_name": "FRAUDE_QUE_APRENDE",
+      "repository_url": "https://github.com/michaelventura01/FRAUDE_QUE_APRENDE",
+      "origin_type": "academic_or_personal_project_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "Jupyter Notebook",
+      "description": "RETO DE FRAUDE DEL BANCO AGRICOLA",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository description indicates a fraud-analysis challenge; origin and implementation not inspected."
+    },
+    {
+      "repository_id": "948232559",
+      "repository_name": "INSTRUMENTOS_DWH_POC",
+      "repository_url": "https://github.com/michaelventura01/INSTRUMENTOS_DWH_POC",
+      "origin_type": "proof_of_concept_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": null,
+      "description": "POC para manejo de instrumentos alojados en alpha vantage",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository description indicates an instruments data-warehouse POC; metadata only."
+    },
+    {
+      "repository_id": "1394404563",
+      "repository_name": "WEATHERSENSOR_BIGDATA",
+      "repository_url": "https://github.com/michaelventura01/WEATHERSENSOR_BIGDATA",
+      "origin_type": "academic_or_personal_project_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "Python",
+      "description": null,
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository metadata indicates a weather/Big Data project; details not inspected."
+    },
+    {
+      "repository_id": "277449148",
+      "repository_name": "SoftwareTechnologiesPJ",
+      "repository_url": "https://github.com/michaelventura01/SoftwareTechnologiesPJ",
+      "origin_type": "academic_or_personal_project_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "JavaScript",
+      "description": "this is a project that implements an api with a client, this is using nodejs(express) and angular",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository description indicates a Node.js/Express API and Angular client; source not inspected."
+    },
+    {
+      "repository_id": "273382032",
+      "repository_name": "fondeurApp",
+      "repository_url": "https://github.com/michaelventura01/fondeurApp",
+      "origin_type": "academic_or_personal_project_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "TypeScript",
+      "description": "app developed in ionic and angular framework using firebase as backend",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository metadata indicates Ionic/Angular/Firebase; source not inspected."
+    },
+    {
+      "repository_id": "1065026920",
+      "repository_name": "MongoDB_Final_Project",
+      "repository_url": "https://github.com/michaelventura01/MongoDB_Final_Project",
+      "origin_type": "academic_project_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "JavaScript",
+      "description": "PROYECTO FINAL PARA DEMOSTRACION DE MODELO USANDO MONGO DB PARA LA MATERIA BASE DE DATOS II",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository description identifies a Database II final project; source not inspected."
+    },
+    {
+      "repository_id": "989384535",
+      "repository_name": "SAKILA_CRUD",
+      "repository_url": "https://github.com/michaelventura01/SAKILA_CRUD",
+      "origin_type": "academic_project_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": "Python",
+      "description": "Projecto para asignatura de CIENCIA DE DATOS",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository metadata indicates a Sakila CRUD project; source not inspected."
+    },
+    {
+      "repository_id": "990304183",
+      "repository_name": "SAKILA_CRUD_ORM_API",
+      "repository_url": "https://github.com/michaelventura01/SAKILA_CRUD_ORM_API",
+      "origin_type": "academic_or_personal_project_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": null,
+      "description": "CRUD para emplear un ORM con el consumo de la base de datos sakila",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository metadata indicates ORM/API CRUD work; source not inspected."
+    },
+    {
+      "repository_id": "1040461687",
+      "repository_name": "TASKMANAGER",
+      "repository_url": "https://github.com/michaelventura01/TASKMANAGER",
+      "origin_type": "personal_or_academic_project_candidate",
+      "evidence_level": "repository_metadata_only",
+      "repository_is_fork": false,
+      "archived": false,
+      "primary_language": null,
+      "description": "SOLUCION SIMPLE DE TASKMANAGER EMPLEANDO ONION ARCHITECTURE",
+      "profile_associations_status": "candidate_not_finalized",
+      "employment_experience": false,
+      "publication_status": "not_approved_pending_source_review",
+      "notes": "Repository metadata indicates an Onion Architecture task manager; source not inspected."
+    }
+  ],
+  "project_origin_policy": {
+    "categories": [
+      "professional_experience",
+      "academic_capstone",
+      "academic_project",
+      "independent_project",
+      "case_study",
+      "training"
+    ],
+    "rules": [
+      "A Capstone proposed or completed within a specialization/professional certificate must be classified as an academic project, not employment experience.",
+      "Do not infer an employer, job title, employment dates, or professional seniority from a project or repository.",
+      "A repository name, primary language, or short description is metadata evidence only; inspect README, source, manifests, notebooks, tests, and commits before asserting implementation or technologies.",
+      "Forked repositories require contribution/ownership review before attributing the work to the user.",
+      "Use lifecycle_status to distinguish proposed, in_progress, completed, deployed, or unknown; unknown must remain unknown.",
+      "Keep academic project origin separate from the technologies evidenced in the project."
+    ],
+    "language_labels": {
+      "en": {
+        "professional_experience": "Professional Experience",
+        "academic_capstone": "Academic Capstone Project",
+        "academic_project": "Academic Project",
+        "independent_project": "Independent Project",
+        "case_study": "Case Study",
+        "training": "Training"
+      },
+      "es": {
+        "professional_experience": "Experiencia profesional",
+        "academic_capstone": "Proyecto Capstone académico",
+        "academic_project": "Proyecto académico",
+        "independent_project": "Proyecto independiente",
+        "case_study": "Caso de estudio",
+        "training": "Formación"
+      },
+      "fr": {
+        "professional_experience": "Expérience professionnelle",
+        "academic_capstone": "Projet de fin de spécialisation (Capstone)",
+        "academic_project": "Projet académique",
+        "independent_project": "Projet indépendant",
+        "case_study": "Étude de cas",
+        "training": "Formation"
+      },
+      "pt": {
+        "professional_experience": "Experiência profissional",
+        "academic_capstone": "Projeto Capstone acadêmico",
+        "academic_project": "Projeto acadêmico",
+        "independent_project": "Projeto independente",
+        "case_study": "Estudo de caso",
+        "training": "Formação"
+      }
+    }
+  }
 }

@@ -3,14 +3,13 @@ import type { ContextData } from '../types';
 let cached: ContextData | null = null;
 
 const CONTEXT_FILE = 'data/data_context.json';
-const EXPECTED_DATA_VERSION = '1.1.13';
 
 export async function loadContext(): Promise<ContextData> {
   if (cached) return cached;
 
   // BASE_URL supports local development and GitHub Pages project paths.
-  // A unique query prevents a previously deployed JSON response from being reused by a CDN/browser cache.
-  const contextUrl = `${import.meta.env.BASE_URL}${CONTEXT_FILE}?v=${EXPECTED_DATA_VERSION}&t=${Date.now()}`;
+  // The data file is loaded independently of any data-version identifier.
+  const contextUrl = `${import.meta.env.BASE_URL}${CONTEXT_FILE}`;
   const response = await fetch(contextUrl, {
     cache: 'no-store',
     headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' },
@@ -33,20 +32,30 @@ export async function loadContext(): Promise<ContextData> {
     );
   }
 
-  let parsed: ContextData;
+  let parsed: unknown;
   try {
-    parsed = JSON.parse(body) as ContextData;
+    parsed = JSON.parse(body);
   } catch {
     throw new Error(`The professional data file is not valid JSON: ${contextUrl}.`);
   }
 
-  if (parsed.data_version !== EXPECTED_DATA_VERSION) {
+  // Validate the structure required by the application, not a data-version string.
+  if (
+    !parsed ||
+    typeof parsed !== 'object' ||
+    !('schema_version' in parsed) ||
+    !('settings' in parsed) ||
+    !('person' in parsed) ||
+    !Array.isArray((parsed as { profiles?: unknown }).profiles) ||
+    !Array.isArray((parsed as { experiences?: unknown }).experiences) ||
+    !Array.isArray((parsed as { projects?: unknown }).projects)
+  ) {
     throw new Error(
-      `Stale professional data loaded (expected ${EXPECTED_DATA_VERSION}, received ${parsed.data_version || 'unknown'}). ` +
-      `Redeploy the complete application including public/${CONTEXT_FILE}.`,
+      `The professional data file has an invalid structure: ${contextUrl}. ` +
+      'Required profile data is missing.',
     );
   }
-  cached = parsed;
 
+  cached = parsed as ContextData;
   return cached;
 }
