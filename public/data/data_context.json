@@ -141,9 +141,9 @@
     "content_model": "normalized_entities_with_profile_selection",
     "translation_status": {
       "en": "source_language",
-      "es": "complete",
-      "fr": "complete",
-      "pt": "complete"
+      "es": "approved",
+      "fr": "approved",
+      "pt": "approved"
     },
     "default_publication_policy": "approved_claims_only",
     "unknown_value_policy": "null_or_omitted",
