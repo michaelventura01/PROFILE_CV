@@ -11,6 +11,7 @@ import { TopBar } from './components/TopBar';
 import { ResumeSections } from './components/ResumeSections';
 import { ProfilePreview } from './components/ProfilePreview';
 import { RepositoryCatalogPage } from './components/RepositoryCatalogPage';
+import { GoogleAnalytics } from './components/GoogleAnalytics';
 import type { ContextData, Language } from './types';
 import './styles/global.css';
 function useContextData(){const [data,setData]=useState<ContextData|null>(null);const [error,setError]=useState('');useEffect(()=>{loadContext().then(setData).catch(e=>setError(e.message));},[]);return {data,error};}
@@ -69,5 +70,5 @@ function ProfilePage(){
  <footer className="footer"><span>© {new Date().getFullYear()} {data.person.full_name}</span><span>{labels.footer}</span><a href="#/cv/en/solution-architect">{labels.defaultProfile} ↗</a></footer></div></main>
  </div>;
 }
-function AppRoutes(){return <Routes><Route path="/" element={<Navigate to="/cv/en/solution-architect" replace/>}/><Route path="/preview/:language?/:profileId?" element={<PreviewRoute/>}/><Route path="/portfolio/:language/:profileId" element={<RepositoryRoute/>}/><Route path="/repositories/:language/:profileId" element={<RepositoryRoute/>}/><Route path="/cv/:language?/:profileId?" element={<ProfilePage/>}/><Route path="*" element={<Navigate to="/cv/en/solution-architect" replace/>}/></Routes>}
+function AppRoutes(){return <><GoogleAnalytics/><Routes><Route path="/" element={<Navigate to="/cv/en/solution-architect" replace/>}/><Route path="/preview/:language?/:profileId?" element={<PreviewRoute/>}/><Route path="/portfolio/:language/:profileId" element={<RepositoryRoute/>}/><Route path="/repositories/:language/:profileId" element={<RepositoryRoute/>}/><Route path="/cv/:language?/:profileId?" element={<ProfilePage/>}/><Route path="*" element={<Navigate to="/cv/en/solution-architect" replace/>}/></Routes></>}
 export default function App(){return <HashRouter><AppRoutes/></HashRouter>}

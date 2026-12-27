@@ -24,6 +24,7 @@ A multilingual, data-driven professional profile and resume application built wi
 - Internal publication audit for all non-deprecated profiles.
 - ATS-oriented PDF generation with selectable text.
 - Optional contact form using a Google Apps Script web app.
+- Optional Google Analytics 4 tracking for profile, audit, and portfolio route views.
 - GitHub Actions workflow that builds and deploys the site to GitHub Pages.
 
 ## Requirements and local setup
@@ -222,6 +223,19 @@ The workflow at `.github/workflows/deploy.yml` runs on pushes to `main` or `mast
 5. Find the published URL in the workflow deployment environment or **Settings → Pages**.
 
 The Vite configuration uses a relative base path and the app uses hash routes, supporting both root and repository-project Pages URLs. New pushes to either configured branch trigger another deployment.
+
+## Google Analytics 4
+
+Analytics is disabled until a Measurement ID is configured. To enable it:
+
+1. Create a GA4 property and Web data stream for `https://michaelventura01.github.io/PROFILE_CV/` in Google Analytics.
+2. Copy the stream's Measurement ID, which starts with `G-`.
+3. For local development, put it in `.env` as `VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX` and restart Vite.
+4. For GitHub Pages, add a repository Actions variable named `VITE_GA_MEASUREMENT_ID` with that ID under **Settings → Secrets and variables → Actions → Variables**.
+5. Push a commit or rerun **Deploy profile site to GitHub Pages** so the ID is included in the build.
+6. Open the site and check Google Analytics **Reports → Realtime**.
+
+The app manually sends one `page_view` for each React Router location, including profile, audit, and portfolio routes. To avoid duplicate page views, open the web data stream's **Enhanced measurement** settings and turn off **Page changes based on browser history events**. The Measurement ID is public client-side configuration, not a secret.
 
 ## Troubleshooting
 
