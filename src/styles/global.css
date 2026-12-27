@@ -101,3 +101,7 @@
 .audit-repository-link{display:inline-flex;margin:0 0 18px;padding:9px 13px;border:1px solid var(--accent,#087f8c);border-radius:8px;color:var(--accent,#087f8c);font-weight:700;text-decoration:none}
 .audit-repository-link:hover{background:rgba(8,127,140,.08)}
 \n.project-repository-link-wrap{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}.project-repository-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:11px;font-weight:700}.project-repository-link:hover{text-decoration:underline}\n\n/* Unified Portfolio cards */\n.portfolio-card{display:flex;flex-direction:column;min-height:270px;border-radius:12px}.portfolio-card>p{flex:1}.portfolio-card .project-repository-link-wrap{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.portfolio-card .project-card-top{gap:12px;align-items:center}.portfolio-card .project-card-top span:last-child{text-align:right}
+
+#profile-select{
+    display: none;
+}
