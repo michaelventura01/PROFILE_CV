@@ -1970,7 +1970,7 @@
       "institution": "Universidad Autónoma de Santo Domingo",
       "location": "Dominican Republic",
       "program": "Data Science & Artificial Intelligence Master Degree",
-      "status": "Current as stated in CV",
+      "status": "2026",
       "completion_date": null,
       "source": "DATA ENGINEER- MICHAEL VENTURA(6).pdf",
       "confidence": "documented",
@@ -1981,10 +1981,10 @@
         "es": "Maestría en Ciencia de Datos e Inteligencia Artificial"
       },
       "status_localized": {
-        "fr": "En cours (selon le CV source)",
-        "pt": "Em andamento (conforme o currículo de origem)",
-        "en": "Current as stated in CV",
-        "es": "En curso, según el CV"
+        "fr": "2026",
+        "pt": "2026",
+        "en": "2026",
+        "es": "2026"
       }
     },
     {
