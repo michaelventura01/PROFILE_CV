@@ -3,7 +3,7 @@ import { ArrowLeft, ExternalLink, Search, Github, Linkedin } from 'lucide-react'
 import { useNavigate } from 'react-router-dom';
 import type { Language, Project } from '../types';
 import type { GithubRepository } from '../services/repositoryService';
-import { linkedInPostForLanguage, repositoriesForProfile, repositoryLabels, repositoryScore } from '../services/repositoryService';
+import { linkedInPostForLanguage, repositoryLabels, repositoryScore } from '../services/repositoryService';
 
 function projectDocumentationScore(project: Project): number {
   const descriptions = Object.values(project.description || {}).filter(value => typeof value === 'string' && value.trim()).length;

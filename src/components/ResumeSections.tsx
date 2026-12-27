@@ -1,19 +1,19 @@
-import { BriefcaseBusiness, GraduationCap, Languages, Layers3 } from 'lucide-react';
+import { BriefcaseBusiness, GraduationCap, Languages } from 'lucide-react';
 import type { ContextData, Language, Profile } from '../types';
-import { localize, localizeWithSource, localizeProficiency, localizeProjectStatus } from '../services/localization';
+import { localize, localizeWithSource, localizeProficiency } from '../services/localization';
 import { getPublishableContent, isProjectApprovedForDisplay } from '../services/publicationService';
 import { getInternalProfileContent } from '../services/profileService';
 import { groupExperiencesByEmployment } from '../services/profileService';
 import { Section } from './Section';
 import { RepositoryShowcase } from './RepositoryShowcase';
-export function ResumeSections({data,profile,language,labels,internalMode=false,hideProjects=false}:{data:ContextData;profile:Profile;language:Language;labels:Record<string,string>; internalMode?:boolean; hideProjects?:boolean}) {
+export function ResumeSections({data,profile,language,labels,internalMode=false}:{data:ContextData;profile:Profile;language:Language;labels:Record<string,string>; internalMode?:boolean}) {
  const content=internalMode ? getInternalProfileContent(data,profile) : getPublishableContent(data,profile);
  // Render approved projects independently from profile/experience publication status.
  const displayProjects=content.projects.filter(isProjectApprovedForDisplay);
  const experienceGroups=groupExperiencesByEmployment(content.experiences);
  return <>
   {experienceGroups.length > 0 && <Section id="experience" title={labels.experience} eyebrow={`01 / ${labels.career}`}><div className="timeline">{experienceGroups.map((group,i)=><article className="timeline-item" key={group.key}><div className="timeline-marker"><BriefcaseBusiness size={16}/></div><div className="timeline-content"><div className="item-topline"><span className="date-range">{group.start_date || ''} — {group.end_date || labels.present}</span><span className="item-index">0{i+1}</span></div><div className="company-line">{group.employer}<span>·</span>{localizeWithSource(group.location_localized,group.location,language).text}</div>{group.roles.map(role=><div className="experience-role" key={role.id}><h3>{localize(role.title,language).text}</h3><p>{localize(role.description,language).text}</p></div>)}</div></article>)}</div></Section>}
-    <RepositoryShowcase repos={data.github_repositories || []} projects={data.projects || []} profile={profile} language={language}/>
+    <RepositoryShowcase repos={data.github_repositories || []} projects={displayProjects} profile={profile} language={language}/>
 
 
   {content.tools.length > 0 && <Section id="expertise" title={labels.skills} eyebrow={`03 / ${labels.toolkit}`}><div className="tool-category-grid">{Object.entries(content.tools.reduce((groups:Record<string,typeof content.tools>,tool)=>{const key=tool.category || 'other';(groups[key] ||= []).push(tool);return groups;},{})).sort(([a],[b])=>a.localeCompare(b)).map(([category,tools])=><div className="tool-category" key={category}><h3>{category.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}</h3><div className="skill-cloud">{tools.map(t=><span className="skill-pill" key={t.id} title={(t.evidence||[]).join(', ')}>{t.name}{internalMode&&<small className="tool-evidence">{(t.evidence||[]).includes('CV')?'CV':(t.evidence||[]).includes('conversation_context')?'Project context':'Review'}</small>}</span>)}</div></div>)}</div></Section>}
