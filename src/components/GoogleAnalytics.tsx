@@ -18,8 +18,8 @@ export function GoogleAnalytics() {
     const analyticsWindow = window as AnalyticsWindow;
     if (!analyticsWindow.gtag) {
       analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
-      const gtag = (...args: unknown[]) => {
-        analyticsWindow.dataLayer?.push(args);
+      const gtag: (...args: unknown[]) => void = function gtag() {
+        analyticsWindow.dataLayer?.push(arguments);
       };
       analyticsWindow.gtag = gtag;
 
