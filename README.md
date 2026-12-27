@@ -72,6 +72,24 @@ All routes below are hash routes. Replace `LANG` with `en`, `es`, `fr`, or `pt` 
 
 Unknown profile IDs and unsupported languages resolve to the configured default profile or language and show a notice where applicable. Deprecated profiles are excluded from the profile selector.
 
+### Direct English profile links
+
+- [Solutions Architect](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/solution-architect)
+- [Data Engineer](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/data-engineer)
+- [Software Engineer](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/software-engineer)
+- [Data Architect](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/data-architect)
+- [Data Warehouse Engineer](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/data-warehouse-engineer)
+- [BI / Analytics Engineer](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/bi-analytics-engineer)
+- [Backend Engineer](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/backend-engineer)
+- [Full Stack Engineer](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/full-stack-engineer)
+- [Data Quality Engineer](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/data-quality-engineer)
+- [Cloud Data Engineer](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/cloud-data-engineer)
+- [Database Engineer](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/database-engineer)
+- [Data Scientist](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/data-scientist)
+- [AI / Machine Learning Engineer](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/ai-ml-engineer)
+- [AI Data Engineer](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/ai-data-engineer)
+- [Technical Instructor](https://michaelventura01.github.io/PROFILE_CV/#/cv/en/technical-instructor)
+
 ## Application structure
 
 ```text
